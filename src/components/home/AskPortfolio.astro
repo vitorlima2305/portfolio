@@ -1,0 +1,46 @@
+---
+/**
+ * Slot visual do futuro chat com o agente (projeto 3).
+ * Só a casca: não há input real nem backend. Quando o agente existir,
+ * este componente vira um formulário que chama uma função serverless na Vercel.
+ */
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section aria-labelledby="ask-titulo" class="pb-20 sm:pb-28">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-xl border border-dashed border-line-strong p-5 sm:p-6" data-reveal>
+      <div class="flex flex-wrap items-center gap-3">
+        <h2 id="ask-titulo" class="text-base font-semibold">{t.ask.title}</h2>
+        <span class="rounded-full border border-line-strong px-2 py-0.5 font-mono text-[0.7rem] text-muted">
+          {t.ask.badge}
+        </span>
+      </div>
+      <p class="mt-2 max-w-2xl text-sm text-muted">{t.ask.text}</p>
+
+      <div
+        role="img"
+        aria-label={t.ask.label}
+        class="mt-5 flex items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3"
+      >
+        <span aria-hidden="true" class="font-mono text-sm text-accent">&gt;</span>
+        <span class="flex-1 truncate text-sm text-muted">{t.ask.example}</span>
+        <span
+          aria-hidden="true"
+          class="grid size-7 shrink-0 place-items-center rounded-md border border-line text-muted"
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

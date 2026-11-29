@@ -1,0 +1,52 @@
+---
+import { isUrl, useTranslations, type Lang } from '../../i18n';
+import Section from '../ui/Section.astro';
+import Text from '../ui/Text.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = t.contact;
+
+const email = c.email;
+const rows = [
+  {
+    label: c.emailLabel,
+    href: email.includes('@') && !email.startsWith('[TODO') ? `mailto:${email}` : undefined,
+    text: email,
+    external: false,
+  },
+  { label: c.linkedinLabel, href: isUrl(c.linkedin) ? c.linkedin : undefined, text: c.linkedinHandle, external: true },
+  { label: c.githubLabel, href: isUrl(c.github) ? c.github : undefined, text: c.githubHandle, external: true },
+];
+---
+
+<Section id={t.nav[4]!.id} kicker={c.kicker} title={c.title} intro={c.text}>
+  <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface" data-reveal>
+    {
+      rows.map((row) => (
+        <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <span class="font-mono text-xs tracking-wider text-muted uppercase">{row.label}</span>
+          {row.href ? (
+            <a
+              href={row.href}
+              class="link text-base break-all"
+              {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {row.text}
+              {row.external && <span aria-hidden="true"> ↗</span>}
+              {row.external && <span class="sr-only">{t.a11y.newTab}</span>}
+            </a>
+          ) : (
+            <span class="text-base">
+              <Text value={row.text} />
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Section>

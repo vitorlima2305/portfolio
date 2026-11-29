@@ -1,0 +1,73 @@
+---
+import { cvPath, useTranslations, type Lang } from '../../i18n';
+import MetricTile from '../ui/MetricTile.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projectsId = t.nav[0]!.id;
+---
+
+<section aria-labelledby="hero-titulo" class="hero relative overflow-hidden">
+  <div class="mx-auto max-w-5xl px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-20 lg:px-8 lg:pt-28">
+    <h1 id="hero-titulo" class="text-4xl font-semibold tracking-tight sm:text-6xl">
+      {t.hero.name}
+    </h1>
+    <p class="mt-3 font-mono text-sm text-accent sm:text-base">{t.hero.title}</p>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-fg sm:text-xl">{t.hero.pitch}</p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href={`#${projectsId}`}
+        class="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-fg-strong"
+      >
+        {t.hero.ctaProjects}
+        <span aria-hidden="true">↓</span>
+      </a>
+      <a
+        href={cvPath(lang)}
+        download
+        class="inline-flex items-center gap-2 rounded-md border border-line-strong px-4 py-2.5 text-sm font-medium text-fg-strong transition-colors hover:border-accent hover:text-accent"
+      >
+        {t.hero.ctaCv}
+      </a>
+      <a
+        href={t.contact.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-md border border-line-strong px-4 py-2.5 text-sm font-medium text-fg-strong transition-colors hover:border-accent hover:text-accent"
+      >
+        {t.hero.ctaLinkedin}
+        <span aria-hidden="true">↗</span>
+        <span class="sr-only">{t.a11y.newTab}</span>
+      </a>
+    </div>
+
+    <h2 class="sr-only">{t.hero.metricsLabel}</h2>
+    <dl class="mt-12 grid grid-cols-2 gap-3 sm:mt-16 lg:grid-cols-4">
+      {t.hero.metrics.map((m) => <MetricTile value={m.value} label={m.label} />)}
+    </dl>
+  </div>
+</section>
+
+<style>
+  /* Grade técnica bem discreta no fundo do hero, que some em direção ao conteúdo. */
+  .hero {
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, rgb(43 62 94 / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(43 62 94 / 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 85% 10%, black, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 85% 10%, black, transparent 70%);
+  }
+</style>

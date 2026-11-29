@@ -1,0 +1,31 @@
+---
+import { useTranslations, type Lang } from '../../i18n';
+import Section from '../ui/Section.astro';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Section id={t.nav[3]!.id} kicker={t.stack.kicker} title={t.stack.title} intro={t.stack.intro}>
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      t.stack.groups.map((g, i) => (
+        <div class="rounded-xl border border-line bg-surface p-5" data-reveal style={`--reveal-delay: ${i * 70}ms`}>
+          <h3 class="font-mono text-xs tracking-wider text-accent uppercase">{g.title}</h3>
+          <ul class="mt-4 flex flex-wrap gap-1.5">
+            {g.items.map((item) => (
+              <li>
+                <Tag>{item}</Tag>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

@@ -1,0 +1,24 @@
+---
+import Text from './Text.astro';
+
+interface Props {
+  value: string;
+  label: string;
+}
+
+const { value, label } = Astro.props;
+---
+
+<div class="rounded-lg border border-line bg-surface p-4 sm:p-5">
+  <dt class="text-sm leading-snug text-muted"><Text value={label} /></dt>
+  <dd class="order-first mb-2 font-mono text-2xl font-medium tracking-tight text-fg-strong sm:text-[1.75rem]">
+    <Text value={value} />
+  </dd>
+</div>
+
+<style>
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import { projectPath, useTranslations, type Lang } from '../../i18n';
+import { slugOf, type Project } from '../../lib/projects';
+import Section from '../ui/Section.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+
+interface Props {
+  lang: Lang;
+  projects: Project[];
+}
+
+const { lang, projects } = Astro.props;
+const t = useTranslations(lang);
+const bySlug = new Map(projects.map((p) => [slugOf(p), p]));
+---
+
+<Section id={t.nav[1]!.id} kicker={t.howIWork.kicker} title={t.howIWork.title} intro={t.howIWork.intro}>
+  <ol class="steps grid gap-0 lg:grid-cols-4 lg:gap-4">
+    {
+      t.howIWork.steps.map((step, i) => {
+        const project = step.project ? bySlug.get(step.project) : undefined;
+        return (
+          <li class="step relative pb-10 pl-12 lg:pt-12 lg:pb-0 lg:pl-0" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+            <span
+              aria-hidden="true"
+              class="absolute top-0 left-0 grid size-8 place-items-center rounded-full border border-line-strong bg-bg font-mono text-xs text-accent"
+            >
+              0{i + 1}
+            </span>
+            <h3 class="text-base font-semibold">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+            {project && (
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                <a href={projectPath(lang, step.project)} class="link text-sm">
+                  {project.data.title}
+                </a>
+                <StatusBadge status={project.data.status} lang={lang} />
+              </div>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</Section>
+
+<style>
+  /* Linha que liga as etapas: vertical no mobile, horizontal no desktop. */
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 2rem;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-line-strong);
+  }
+  .step:last-child::before {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .step::before {
+      left: 2.5rem;
+      right: -1rem;
+      top: 1rem;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+  }
+</style>
