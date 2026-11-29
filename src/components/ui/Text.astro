@@ -1,0 +1,14 @@
+---
+/**
+ * Renderiza um texto e destaca qualquer trecho "[TODO: ...]" com a classe .todo.
+ * Use em todo lugar que mostra conteúdo vindo do i18n ou do frontmatter.
+ */
+interface Props {
+  value: string | undefined | null;
+}
+
+const { value } = Astro.props;
+const parts = (value ?? '').split(/(\[TODO[^\]]*\])/g).filter(Boolean);
+---
+
+{parts.map((part) => (part.startsWith('[TODO') ? <span class="todo">{part}</span> : part))}

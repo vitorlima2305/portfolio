@@ -1,0 +1,43 @@
+---
+import { languages, langs, useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<nav aria-label={t.a11y.langNav} class="font-mono text-xs">
+  <ul class="flex items-center rounded-md border border-line p-0.5">
+    {
+      langs.map((l) => {
+        const current = l === lang;
+        return (
+          <li>
+            {current ? (
+              <span
+                aria-current="true"
+                class="block rounded-[5px] bg-accent-soft px-2 py-1 text-accent"
+              >
+                {languages[l].short}
+              </span>
+            ) : (
+              <a
+                href={alternates[l]}
+                hreflang={languages[l].htmlLang}
+                lang={languages[l].htmlLang}
+                aria-label={useTranslations(l).a11y.switchTo}
+                class="block rounded-[5px] px-2 py-1 text-muted transition-colors hover:text-fg-strong"
+              >
+                {languages[l].short}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>

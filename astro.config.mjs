@@ -1,14 +1,33 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
+// [TODO: domínio definitivo] Troque pela URL real (domínio próprio ou subdomínio da Vercel).
+// Ela é usada no canonical, no Open Graph, no hreflang, no sitemap e no robots.txt.
+const SITE_URL = 'https://vitorlima.vercel.app';
+
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()]
+  site: SITE_URL,
+
+  // PT-BR é o padrão e fica na raiz (/). EN fica em /en/.
+  i18n: {
+    locales: ['pt', 'en'],
+    defaultLocale: 'pt',
+    routing: { prefixDefaultLocale: false },
   },
 
-  integrations: [sitemap()]
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      i18n: {
+        defaultLocale: 'pt',
+        locales: { pt: 'pt-BR', en: 'en' },
+      },
+    }),
+  ],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

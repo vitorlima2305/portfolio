@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "siteName": "Vitor Lima",
+    "homeTitle": "Vitor Lima · Data & BI Specialist · Applied AI",
+    "homeDescription": "Data & BI Specialist. I build Python and BigQuery pipelines, Power BI models and dashboards, and AI agents that answer business questions with SQL.",
+    "caseTitleSuffix": "Case study · Vitor Lima",
+    "ogAlt": "Vitor Lima, Data & BI Specialist with applied AI"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "primaryNav": "Main navigation",
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "langNav": "Language",
+    "switchTo": "View in English",
+    "newTab": "(opens in a new tab)",
+    "home": "Vitor Lima, home page"
+  },
+  "nav": [
+    { "id": "projects", "label": "Projects" },
+    { "id": "how-i-work", "label": "How I work" },
+    { "id": "experience", "label": "Experience" },
+    { "id": "stack", "label": "Stack" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "hero": {
+    "name": "Vitor Lima",
+    "title": "Data & BI Specialist · Applied AI",
+    "pitch": "I take data from source to decision: Python and SQL pipelines, Power BI models and dashboards, and AI agents that query the warehouse for you.",
+    "ctaProjects": "See projects",
+    "ctaCv": "Download résumé (PDF)",
+    "ctaLinkedin": "LinkedIn",
+    "metricsLabel": "At a glance",
+    "metrics": [
+      { "value": "11+", "label": "years of experience across sales operations and data" },
+      { "value": "~99k", "label": "orders modeled in the Olist case study" },
+      { "value": "125", "label": "documented DAX measures in the dashboard" },
+      { "value": "[TODO]", "label": "[TODO: 4th real, non-confidential metric]" }
+    ]
+  },
+  "projects": {
+    "kicker": "01",
+    "title": "Featured projects",
+    "intro": "One public dataset, three layers: BI, data engineering and AI. Each case study leads with the outcome, then walks through the decisions.",
+    "readCase": "Read the case study",
+    "github": "GitHub",
+    "demo": "Demo",
+    "stackLabel": "Stack",
+    "linkTodo": "link coming soon"
+  },
+  "status": {
+    "concluido": "Completed",
+    "em-andamento": "In progress",
+    "em-desenvolvimento": "In development"
+  },
+  "howIWork": {
+    "kicker": "02",
+    "title": "How I work",
+    "intro": "The three projects tell a single story: from a raw CSV to an agent that answers questions about the business.",
+    "seeProject": "See project",
+    "steps": [
+      {
+        "title": "Raw data",
+        "text": "Olist's public CSVs: orders, items, payments, reviews, products, customers and sellers.",
+        "project": ""
+      },
+      {
+        "title": "Pipeline",
+        "text": "Ingestion, cleaning and loading in Python, orchestrated, landing in BigQuery.",
+        "project": "olist-bigquery-pipeline"
+      },
+      {
+        "title": "Model and dashboard",
+        "text": "A star schema, documented DAX measures and a dashboard built around the sales leadership's questions.",
+        "project": "olist-sales-dashboard"
+      },
+      {
+        "title": "AI agent",
+        "text": "A plain-language question becomes SQL, runs on BigQuery and comes back as an answer, with the query shown.",
+        "project": "olist-data-agent"
+      }
+    ]
+  },
+  "experience": {
+    "kicker": "03",
+    "title": "Experience",
+    "workLabel": "Work",
+    "educationLabel": "Education",
+    "items": [
+      {
+        "period": "Mar 2023 – present",
+        "role": "Data & BI Specialist",
+        "org": "V.tal",
+        "bullets": [
+          "I build data models and BI dashboards for business teams using SQL, Python and Power BI.",
+          "I automate data extraction and preparation work that used to be manual.",
+          "I apply AI (LLMs and agents) to analytics workflows.",
+          "[TODO: review these responsibilities in your own words, no internal data]"
+        ]
+      },
+      {
+        "period": "[TODO: start] – [TODO: end]",
+        "role": "Commercial Analyst",
+        "org": "Light",
+        "bullets": [
+          "8+ years in the commercial area.",
+          "[TODO: 1–2 lines on your responsibilities and the kind of analysis you did]"
+        ]
+      }
+    ],
+    "education": [
+      { "title": "Graduate certificate in Process Management", "org": "FGV", "period": "[TODO: year]" },
+      { "title": "B.A. in Business Administration", "org": "UERJ", "period": "[TODO: year]" },
+      { "title": "Advanced English", "org": "", "period": "" }
+    ]
+  },
+  "stack": {
+    "kicker": "04",
+    "title": "Stack",
+    "intro": "What I use day to day, by layer.",
+    "groups": [
+      { "title": "Data & Engineering", "items": ["SQL", "Python", "Apache Spark", "dbt", "Airflow"] },
+      { "title": "BI & Visualization", "items": ["Power BI", "DAX", "Power Query (M)", "PBIP · TMDL · PBIR"] },
+      { "title": "AI & LLMs", "items": ["LLMs", "Agents", "RAG", "LangChain", "LangGraph"] },
+      { "title": "Cloud", "items": ["GCP", "BigQuery"] }
+    ]
+  },
+  "contact": {
+    "kicker": "05",
+    "title": "Contact",
+    "text": "I'm looking for Data Specialist, Senior BI/Data Analyst or BI Lead roles. Email and LinkedIn are the fastest way to reach me.",
+    "emailLabel": "Email",
+    "email": "[TODO: contact email]",
+    "linkedinLabel": "LinkedIn",
+    "linkedin": "https://linkedin.com/in/vitorlima-dados",
+    "linkedinHandle": "in/vitorlima-dados",
+    "githubLabel": "GitHub",
+    "github": "[TODO: GitHub link]",
+    "githubHandle": "[TODO: GitHub username]"
+  },
+  "ask": {
+    "title": "Ask my portfolio",
+    "badge": "coming soon",
+    "text": "The agent from project 3 will answer questions here about the Olist data and about my work.",
+    "example": "Which state has the longest average delivery time?",
+    "label": "Preview of the agent chat, not active yet"
+  },
+  "case": {
+    "back": "All projects",
+    "tldr": "TL;DR",
+    "problem": "Problem",
+    "solution": "Solution",
+    "result": "Result",
+    "role": "My role and stack",
+    "roleLabel": "Role",
+    "stackLabel": "Stack",
+    "context": "Context and data",
+    "source": "Source",
+    "volume": "Volume",
+    "limitations": "Limitations",
+    "architecture": "Architecture",
+    "architecturePlanned": "Planned architecture",
+    "decisions": "Decisions and trade-offs",
+    "choice": "Choice",
+    "why": "Why",
+    "tradeoff": "Trade-off",
+    "openDecision": "open",
+    "results": "Results",
+    "findings": "Key findings",
+    "media": "Screens",
+    "statusTitle": "Status and timeline",
+    "statusLabel": "Status",
+    "eta": "Expected",
+    "inDevNote": "This project is in development. This page shows the plan, not results, and will be updated as the work progresses.",
+    "learnings": "Lessons and next steps",
+    "learningsLabel": "Lessons",
+    "next": "Next steps",
+    "links": "Links",
+    "github": "GitHub repository",
+    "demo": "Demo",
+    "video": "Video",
+    "other": "Other projects"
+  },
+  "footer": {
+    "built": "Built with Astro and Tailwind CSS.",
+    "data": "Case study data: Brazilian E-Commerce Public Dataset by Olist (public, CC BY-NC-SA 4.0).",
+    "top": "Back to top"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address doesn't exist or has moved.",
+    "cta": "Go to the home page"
+  }
+}

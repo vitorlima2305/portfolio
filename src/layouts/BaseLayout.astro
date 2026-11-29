@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import Analytics from '@vercel/analytics/astro';
+
+import Seo from '../components/layout/Seo.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { languages, useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  alternates: Record<Lang, string>;
+  type?: 'website' | 'article';
+}
+
+const { title, description, lang, alternates, type } = Astro.props;
+const t = useTranslations(lang);
+
+// Vercel Analytics só entra no build feito pela própria Vercel (VERCEL=1).
+// Assim, `npm run preview` local não tenta carregar um script que não existe aqui.
+const enableAnalytics = import.meta.env.PROD && process.env.VERCEL === '1';
+---
+
+<!doctype html>
+<html lang={languages[lang].htmlLang} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1120" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo
+      title={title}
+      description={description}
+      lang={lang}
+      alternates={alternates}
+      ogAlt={t.meta.ogAlt}
+      type={type}
+    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#conteudo"
+      class="sr-only z-50 rounded-md bg-accent px-4 py-2 font-medium text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >{t.a11y.skip}</a
+    >
+    <Header lang={lang} alternates={alternates} />
+    <main id="conteudo" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      import '../scripts/reveal';
+    </script>
+    {enableAnalytics && <Analytics />}
+  </body>
+</html>
