@@ -69,10 +69,21 @@ results:
     - With 15+ days of delay, the average rating falls to 1.7. Late delivery is the biggest driver of dissatisfaction.
     - Only 3.0% of customers buy again within the period. Growth comes from acquisition, not repeat purchases.
     - The series peaks in Nov 2017 (Black Friday), at ~R$ 1.0M for the month.
+  media:
+    - src: ../../../assets/projects/olist-sales-dashboard/visao-executiva.png
+      alt: "Executive Overview page (interface in Portuguese): KPI cards for revenue, orders, average ticket, customers, average rating and on-time delivery with year-over-year change; monthly revenue from Jan 2017 to Aug 2018; revenue by region; top 10 categories; average ticket by month and average rating by delivery bucket."
+      caption: Executive Overview. KPIs with YoY change and the impact of late delivery on ratings.
+    - src: ../../../assets/projects/olist-sales-dashboard/entrega-e-satisfacao.png
+      alt: "Delivery & Satisfaction page (interface in Portuguese): average rating by delivery bucket, on-time rate and average rating by month, average delivery time by state, rating distribution and average rating by department."
+      caption: Delivery & Satisfaction. Late delivery is the biggest driver of low ratings.
+    - src: ../../../assets/projects/olist-sales-dashboard/produtos-e-categorias.png
+      alt: "Products & Categories page (interface in Portuguese): revenue by department, revenue by price band, average price versus average rating by category, and a category performance table."
+      caption: Products & Categories. Mix, price bands and category performance.
+    - src: ../../../assets/projects/olist-sales-dashboard/clientes-e-regioes.png
+      alt: "Customers & Regions page (interface in Portuguese): revenue by state, state-level indicators, payment mix, orders by weekday and by hour, and credit card installments."
+      caption: Customers & Regions. Geography, payment and buying behavior.
   mediaTodo:
     - "[TODO: short video or GIF walking through the dashboard, 30–60 s]"
-    - "[TODO: screenshot of the Executive Overview page]"
-    - "[TODO: screenshot of the Delivery & Satisfaction page]"
 
 learnings:
   - Settling the business rules before writing the first measure (what counts as a valid order, what revenue means, who a customer is) kept all 125 measures consistent with each other.
@@ -81,7 +92,7 @@ learnings:
 
 nextSteps:
   - Switch the source from CSV files to BigQuery once the pipeline is ready.
-  - Add the video and screenshots to this case study.
+  - Record a short walkthrough video and add it to this case study.
   - "[TODO: publish the repository on GitHub and add the link below]"
 
 links:

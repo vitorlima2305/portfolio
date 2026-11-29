@@ -1,37 +1,60 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Text from '../ui/Text.astro';
 
 interface Props {
   media: { src: ImageMetadata; alt: string; caption?: string }[];
   todo: string[];
+  /** Texto do link que abre a imagem em tamanho cheio. */
+  openLabel: string;
+  newTabLabel: string;
 }
 
-const { media, todo } = Astro.props;
+const { media, todo, openLabel, newTabLabel } = Astro.props;
+
+// Versão grande (WebP) para quem quiser ver o painel em detalhe.
+const full = await Promise.all(media.map((m) => getImage({ src: m.src, width: 2400, format: 'webp' })));
 ---
 
-<div class="grid gap-4 md:grid-cols-2">
+<div class="space-y-6">
   {
-    media.map((m) => (
+    media.map((m, i) => (
       <figure class="overflow-hidden rounded-lg border border-line bg-surface">
-        <Picture
-          src={m.src}
-          alt={m.alt}
-          formats={['avif', 'webp']}
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 768px) 480px, 100vw"
-          class="h-auto w-full"
-        />
-        {m.caption && <figcaption class="px-4 py-3 text-sm text-muted">{m.caption}</figcaption>}
+        <a href={full[i]!.src} target="_blank" rel="noopener" class="block">
+          <Picture
+            src={m.src}
+            alt={m.alt}
+            formats={['avif', 'webp']}
+            widths={[480, 800, 1200, 1600]}
+            sizes="(min-width: 768px) 720px, 100vw"
+            class="h-auto w-full"
+            loading="lazy"
+          />
+          <span class="sr-only">
+            {openLabel} {newTabLabel}
+          </span>
+        </a>
+        {m.caption && (
+          <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 text-sm text-muted">
+            <span>{m.caption}</span>
+            <a href={full[i]!.src} target="_blank" rel="noopener" class="link font-mono text-xs" aria-hidden="true" tabindex="-1">
+              {openLabel} ↗
+            </a>
+          </figcaption>
+        )}
       </figure>
     ))
   }
   {
-    todo.map((item) => (
-      <div class="grid aspect-video place-items-center rounded-lg border border-dashed border-line-strong bg-surface p-6 text-center text-sm">
-        <Text value={item} />
+    todo.length > 0 && (
+      <div class="grid gap-4 sm:grid-cols-2">
+        {todo.map((item) => (
+          <div class="grid aspect-video place-items-center rounded-lg border border-dashed border-line-strong bg-surface p-6 text-center text-sm">
+            <Text value={item} />
+          </div>
+        ))}
       </div>
-    ))
+    )
   }
 </div>

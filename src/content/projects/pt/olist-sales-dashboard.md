@@ -69,10 +69,21 @@ results:
     - Com 15 dias ou mais de atraso, a nota média cai para 1,7. O atraso é o maior detrator da satisfação.
     - Só 3,0% dos clientes compram de novo no período. O crescimento vem de aquisição, não de recorrência.
     - O pico da série é nov/2017 (Black Friday), com ~R$ 1,0 mi no mês.
+  media:
+    - src: ../../../assets/projects/olist-sales-dashboard/visao-executiva.png
+      alt: "Página Visão Executiva: cartões de receita, pedidos, ticket médio, clientes, nota média e entregas no prazo com variação anual; receita mensal de jan/2017 a ago/2018; receita por região; top 10 categorias; ticket médio por mês e nota média por faixa de entrega."
+      caption: Visão Executiva. KPIs com variação anual e o efeito do atraso na nota.
+    - src: ../../../assets/projects/olist-sales-dashboard/entrega-e-satisfacao.png
+      alt: "Página Entrega e Satisfação: nota média por faixa de entrega, entregas no prazo e nota média por mês, prazo médio de entrega por UF, distribuição das avaliações e nota média por departamento."
+      caption: Entrega e Satisfação. O atraso é o maior detrator da nota.
+    - src: ../../../assets/projects/olist-sales-dashboard/produtos-e-categorias.png
+      alt: "Página Produtos e Categorias: receita por departamento, receita por faixa de preço, preço médio versus nota média por categoria e tabela de desempenho por categoria."
+      caption: Produtos e Categorias. Mix, faixas de preço e desempenho por categoria.
+    - src: ../../../assets/projects/olist-sales-dashboard/clientes-e-regioes.png
+      alt: "Página Clientes e Regiões: receita por UF, indicadores por estado, mix de pagamento, pedidos por dia da semana e por hora e parcelamento no cartão de crédito."
+      caption: Clientes e Regiões. Geografia, pagamento e comportamento de compra.
   mediaTodo:
     - "[TODO: vídeo curto ou GIF navegando pelo painel, 30–60 s]"
-    - "[TODO: print da página Visão Executiva]"
-    - "[TODO: print da página Entrega e Satisfação]"
 
 learnings:
   - Fechar as regras de negócio antes da primeira medida (o que é pedido válido, o que é receita, quem é cliente) deixou as 125 medidas consistentes entre si.
@@ -81,7 +92,7 @@ learnings:
 
 nextSteps:
   - Trocar a origem dos CSVs pelo BigQuery quando o pipeline estiver pronto.
-  - Publicar o vídeo e os prints neste case.
+  - Gravar um vídeo curto navegando pelo painel e publicar neste case.
   - "[TODO: publicar o repositório no GitHub e colocar o link abaixo]"
 
 links:

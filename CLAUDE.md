@@ -27,6 +27,7 @@ Gerar entrevistas para Especialista em Dados, Analista de BI/Dados Sênior e Coo
 | `npm run preview` | Serve o `dist/` localmente para conferir o build |
 | `npm run check` | Checagem de tipos do Astro/TypeScript |
 | `npm run og` | Regera `public/og/og-pt.png` e `og-en.png` (edite os textos em `scripts/build-og.mjs`) |
+| `npm run cv` | Regera os currículos `public/cv/vitor-lima-cv-{pt,en}.pdf` a partir de `scripts/cv/cv-{pt,en}.html` (usa o Chrome instalado). Sem telefone e sem números da V.tal |
 
 Node.js 22.12+ (instalado: 26 LTS). No Claude Code desktop o preview usa `C:\portifolio\.claude\launch.json` (`site-dev`, `site-preview`).
 
@@ -66,6 +67,8 @@ Edite `src/i18n/pt.json` e `src/i18n/en.json`. O EN precisa ter **as mesmas chav
   `context`) → arquitetura → decisões → resultados **ou** status e previsão → aprendizados e próximos passos → links.
 - `em-desenvolvimento` **não pode** ter `results` e **precisa** de `eta`. O build falha se isso for violado.
 - Decisão ainda não tomada: `open: true` (mostra o selo "em aberto").
+- Prints do dashboard: exportados do Power BI Desktop (Arquivo → Exportar → Exportar em PDF) e convertidos em PNG
+  com PyMuPDF (`pip install pymupdf`). Os atuais foram recortados abaixo do cabeçalho do relatório.
 - Prints: coloque o arquivo em `src/assets/projects/<slug>/` e liste em `results.media`
   (`src: ../../../assets/projects/<slug>/arquivo.png`, `alt`, `caption`). Enquanto não houver, use `results.mediaTodo`.
 - Links (`links.github`, `demo`, `video`): URL completa (`https://...`). Texto `[TODO: ...]` aparece como placeholder.

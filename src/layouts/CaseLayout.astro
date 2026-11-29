@@ -229,7 +229,12 @@ const next = () => ++n;
               {(d.results.media.length > 0 || d.results.mediaTodo.length > 0) && (
                 <div class="mt-8">
                   <h3 class="mb-3 font-mono text-xs tracking-wider text-muted uppercase">{c.media}</h3>
-                  <MediaGallery media={d.results.media} todo={d.results.mediaTodo} />
+                  <MediaGallery
+                    media={d.results.media}
+                    todo={d.results.mediaTodo}
+                    openLabel={c.openFull}
+                    newTabLabel={t.a11y.newTab}
+                  />
                 </div>
               )}
             </CaseSection>
