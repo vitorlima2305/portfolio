@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Text from '../ui/Text.astro';
+
+interface Props {
+  media: { src: ImageMetadata; alt: string; caption?: string }[];
+  todo: string[];
+}
+
+const { media, todo } = Astro.props;
+---
+
+<div class="grid gap-4 md:grid-cols-2">
+  {
+    media.map((m) => (
+      <figure class="overflow-hidden rounded-lg border border-line bg-surface">
+        <Picture
+          src={m.src}
+          alt={m.alt}
+          formats={['avif', 'webp']}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 768px) 480px, 100vw"
+          class="h-auto w-full"
+        />
+        {m.caption && <figcaption class="px-4 py-3 text-sm text-muted">{m.caption}</figcaption>}
+      </figure>
+    ))
+  }
+  {
+    todo.map((item) => (
+      <div class="grid aspect-video place-items-center rounded-lg border border-dashed border-line-strong bg-surface p-6 text-center text-sm">
+        <Text value={item} />
+      </div>
+    ))
+  }
+</div>

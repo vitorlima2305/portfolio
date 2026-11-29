@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content';
+import CaseLayout from '../../../layouts/CaseLayout.astro';
+import { homePath, projectPath } from '../../../i18n';
+import { getProjects, slugOf } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects('en');
+  return Promise.all(
+    projects.map(async (entry) => {
+      const slug = slugOf(entry);
+      const translated = await getEntry('projects', `pt/${slug}`);
+      return {
+        params: { slug },
+        props: {
+          entry,
+          alternates: { pt: translated ? projectPath('pt', slug) : homePath('pt'), en: projectPath('en', slug) },
+        },
+      };
+    }),
+  );
+}
+
+const { entry, alternates } = Astro.props;
+---
+
+<CaseLayout entry={entry} lang="en" alternates={alternates} />

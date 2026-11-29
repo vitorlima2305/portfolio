@@ -119,11 +119,17 @@
     list-style: none;
     padding-left: 0;
   }
-  .prose-case ul > li {
+  .prose-case ul > li + li,
+  .list-dash > li + li {
+    margin-top: 0.5em;
+  }
+  .prose-case ul > li,
+  .list-dash > li {
     position: relative;
     padding-left: 1.25rem;
   }
-  .prose-case ul > li::before {
+  .prose-case ul > li::before,
+  .list-dash > li::before {
     content: "";
     position: absolute;
     left: 0.15rem;

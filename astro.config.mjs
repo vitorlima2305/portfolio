@@ -10,6 +10,9 @@ const SITE_URL = 'https://vitorlima.vercel.app';
 export default defineConfig({
   site: SITE_URL,
 
+  // Barra de ferramentas do modo dev desligada (ela se sobrepõe ao rodapé).
+  devToolbar: { enabled: false },
+
   // PT-BR é o padrão e fica na raiz (/). EN fica em /en/.
   i18n: {
     locales: ['pt', 'en'],

@@ -1,0 +1,320 @@
+---
+/**
+ * Template fixo de case. A ordem das seções é sempre:
+ * TL;DR → Papel e stack → Contexto e dados → Arquitetura → Decisões →
+ * Resultados (ou Status e previsão, se em desenvolvimento) → Aprendizados e próximos passos → Links
+ */
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import CaseSection from '../components/case/CaseSection.astro';
+import ArchitectureFlow from '../components/case/ArchitectureFlow.astro';
+import MediaGallery from '../components/case/MediaGallery.astro';
+import MetricTile from '../components/ui/MetricTile.astro';
+import StatusBadge from '../components/ui/StatusBadge.astro';
+import Tag from '../components/ui/Tag.astro';
+import Text from '../components/ui/Text.astro';
+import { homePath, isUrl, projectPath, useTranslations, type Lang } from '../i18n';
+import { getProjects, slugOf, type Project } from '../lib/projects';
+
+interface Props {
+  entry: Project;
+  lang: Lang;
+  /** Caminho deste case no outro idioma (ou a home, se a tradução não existir). */
+  alternates: Record<Lang, string>;
+}
+
+const { entry, lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+const c = t.case;
+const d = entry.data;
+const { Content } = await render(entry);
+
+const inDev = d.status === 'em-desenvolvimento';
+const others = (await getProjects(lang)).filter((p) => p.id !== entry.id);
+const projectsAnchor = `${homePath(lang)}#${t.nav[0]!.id}`;
+
+const linkRows = [
+  { label: c.github, value: d.links.github },
+  { label: c.demo, value: d.links.demo },
+  { label: c.video, value: d.links.video },
+].filter((l) => l.value);
+
+let n = 0;
+const next = () => ++n;
+---
+
+<BaseLayout
+  title={`${d.title} · ${t.meta.caseTitleSuffix}`}
+  description={d.summary}
+  lang={lang}
+  alternates={alternates}
+  type="article"
+>
+  <article class="mx-auto max-w-3xl px-4 pt-10 pb-20 sm:px-6 sm:pt-14 lg:px-8">
+    <a href={projectsAnchor} class="inline-flex items-center gap-2 font-mono text-xs text-muted hover:text-accent">
+      <span aria-hidden="true">←</span>
+      {c.back}
+    </a>
+
+    <header class="mt-8">
+      <StatusBadge status={d.status} lang={lang} />
+      <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{d.title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-muted">{d.summary}</p>
+    </header>
+
+    <div class="mt-12 space-y-12">
+      <CaseSection id="tldr" n={next()} title={c.tldr}>
+        <dl class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+          {
+            [
+              [c.problem, d.tldr.problem],
+              [c.solution, d.tldr.solution],
+              [c.result, d.tldr.result],
+            ].map(([label, value]) => (
+              <div class="grid gap-1 px-5 py-4 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
+                <dt class="font-mono text-xs tracking-wider text-accent uppercase sm:pt-1">{label}</dt>
+                <dd class="text-fg-strong">
+                  <Text value={value} />
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </CaseSection>
+
+      <CaseSection id="role" n={next()} title={c.role}>
+        <dl class="space-y-5">
+          <div>
+            <dt class="font-mono text-xs tracking-wider text-muted uppercase">{c.roleLabel}</dt>
+            <dd class="mt-1.5"><Text value={d.role} /></dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs tracking-wider text-muted uppercase">{c.stackLabel}</dt>
+            <dd class="mt-2">
+              <ul class="flex flex-wrap gap-1.5">
+                {
+                  d.stack.map((s) => (
+                    <li>
+                      <Tag>{s}</Tag>
+                    </li>
+                  ))
+                }
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </CaseSection>
+
+      <CaseSection id="context" n={next()} title={c.context}>
+        <div class="prose-case leading-relaxed">
+          <Content />
+        </div>
+        <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-lg border border-line bg-surface p-4">
+            <dt class="font-mono text-xs tracking-wider text-muted uppercase">{c.source}</dt>
+            <dd class="mt-1.5 text-sm"><Text value={d.context.source} /></dd>
+          </div>
+          <div class="rounded-lg border border-line bg-surface p-4">
+            <dt class="font-mono text-xs tracking-wider text-muted uppercase">{c.volume}</dt>
+            <dd class="mt-1.5 text-sm"><Text value={d.context.volume} /></dd>
+          </div>
+        </dl>
+        {
+          d.context.limitations.length > 0 && (
+            <div class="mt-8">
+              <h3 class="font-mono text-xs tracking-wider text-muted uppercase">{c.limitations}</h3>
+              <ul class="list-dash mt-3 text-sm leading-relaxed">
+                {d.context.limitations.map((l) => (
+                  <li>
+                    <Text value={l} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </CaseSection>
+
+      <CaseSection id="architecture" n={next()} title={inDev ? c.architecturePlanned : c.architecture}>
+        <ArchitectureFlow steps={d.architecture.steps} caption={d.architecture.caption} planned={inDev} />
+      </CaseSection>
+
+      {
+        d.decisions.length > 0 && (
+          <CaseSection id="decisions" n={next()} title={c.decisions}>
+            <ol class="space-y-4">
+              {d.decisions.map((dec, i) => (
+                <li class="rounded-xl border border-line bg-surface p-5">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <span class="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 class="font-semibold">{dec.title}</h3>
+                    {dec.open && (
+                      <span class="rounded-full border border-dashed border-line-strong px-2 py-0.5 font-mono text-[0.7rem] text-muted">
+                        {c.openDecision}
+                      </span>
+                    )}
+                  </div>
+                  <dl class="mt-4 space-y-3 text-sm leading-relaxed">
+                    <div class="grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+                      <dt class="font-mono text-xs text-muted uppercase sm:pt-0.5">{c.choice}</dt>
+                      <dd class="text-fg-strong">
+                        <Text value={dec.choice} />
+                      </dd>
+                    </div>
+                    <div class="grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+                      <dt class="font-mono text-xs text-muted uppercase sm:pt-0.5">{c.why}</dt>
+                      <dd>
+                        <Text value={dec.why} />
+                      </dd>
+                    </div>
+                    {dec.tradeoff && (
+                      <div class="grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
+                        <dt class="font-mono text-xs text-muted uppercase sm:pt-0.5">{c.tradeoff}</dt>
+                        <dd>
+                          <Text value={dec.tradeoff} />
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </li>
+              ))}
+            </ol>
+          </CaseSection>
+        )
+      }
+
+      {
+        inDev ? (
+          <CaseSection id="status" n={next()} title={c.statusTitle}>
+            <div class="rounded-xl border border-dashed border-line-strong p-5">
+              <dl class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <dt class="font-mono text-xs tracking-wider text-muted uppercase">{c.statusLabel}</dt>
+                  <dd class="mt-2">
+                    <StatusBadge status={d.status} lang={lang} />
+                  </dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-xs tracking-wider text-muted uppercase">{c.eta}</dt>
+                  <dd class="mt-2">
+                    <Text value={d.eta} />
+                  </dd>
+                </div>
+              </dl>
+              <p class="mt-5 text-sm text-muted">{c.inDevNote}</p>
+            </div>
+          </CaseSection>
+        ) : (
+          d.results && (
+            <CaseSection id="results" n={next()} title={c.results}>
+              {d.results.metrics.length > 0 && (
+                <dl class="grid grid-cols-2 gap-3">
+                  {d.results.metrics.map((m) => (
+                    <MetricTile value={m.value} label={m.label} />
+                  ))}
+                </dl>
+              )}
+              {d.results.findings.length > 0 && (
+                <div class="mt-8">
+                  <h3 class="font-mono text-xs tracking-wider text-muted uppercase">{c.findings}</h3>
+                  <ul class="list-dash mt-3 leading-relaxed">
+                    {d.results.findings.map((f) => (
+                      <li>
+                        <Text value={f} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {(d.results.media.length > 0 || d.results.mediaTodo.length > 0) && (
+                <div class="mt-8">
+                  <h3 class="mb-3 font-mono text-xs tracking-wider text-muted uppercase">{c.media}</h3>
+                  <MediaGallery media={d.results.media} todo={d.results.mediaTodo} />
+                </div>
+              )}
+            </CaseSection>
+          )
+        )
+      }
+
+      {
+        (d.learnings.length > 0 || d.nextSteps.length > 0) && (
+          <CaseSection id="learnings" n={next()} title={c.learnings}>
+            <div class="grid gap-8 sm:grid-cols-2">
+              {d.learnings.length > 0 && (
+                <div>
+                  <h3 class="font-mono text-xs tracking-wider text-muted uppercase">{c.learningsLabel}</h3>
+                  <ul class="list-dash mt-3 text-sm leading-relaxed">
+                    {d.learnings.map((l) => (
+                      <li>
+                        <Text value={l} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {d.nextSteps.length > 0 && (
+                <div>
+                  <h3 class="font-mono text-xs tracking-wider text-muted uppercase">{c.next}</h3>
+                  <ul class="list-dash mt-3 text-sm leading-relaxed">
+                    {d.nextSteps.map((s) => (
+                      <li>
+                        <Text value={s} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </CaseSection>
+        )
+      }
+
+      {
+        linkRows.length > 0 && (
+          <CaseSection id="links" n={next()} title={c.links}>
+            <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+              {linkRows.map((l) => (
+                <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                  <span class="text-sm text-muted">{l.label}</span>
+                  {isUrl(l.value) ? (
+                    <a href={l.value} target="_blank" rel="noopener noreferrer" class="link break-all">
+                      {l.value.replace(/^https?:\/\//, '')}
+                      <span aria-hidden="true"> ↗</span>
+                      <span class="sr-only">{t.a11y.newTab}</span>
+                    </a>
+                  ) : (
+                    <Text value={l.value} />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </CaseSection>
+        )
+      }
+    </div>
+
+    {
+      others.length > 0 && (
+        <nav aria-labelledby="outros-titulo" class="mt-16 border-t border-line pt-10">
+          <h2 id="outros-titulo" class="font-mono text-xs tracking-wider text-muted uppercase">
+            {c.other}
+          </h2>
+          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+            {others.map((p) => (
+              <li>
+                <a
+                  href={projectPath(lang, slugOf(p))}
+                  class="group flex h-full flex-col gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+                >
+                  <StatusBadge status={p.data.status} lang={lang} class="self-start" />
+                  <span class="font-semibold text-fg-strong group-hover:text-accent">{p.data.title} →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>

@@ -10,9 +10,11 @@ interface Props {
   ogImage?: string;
   ogAlt?: string;
   type?: 'website' | 'article';
+  /** Páginas como a 404: não indexar e não declarar canonical/hreflang. */
+  noindex?: boolean;
 }
 
-const { title, description, lang, alternates, ogAlt, type = 'website' } = Astro.props;
+const { title, description, lang, alternates, ogAlt, type = 'website', noindex = false } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(alternates[lang], site).href;
 const ogImage = new URL(Astro.props.ogImage ?? `/og/og-${lang}.png`, site).href;
@@ -21,14 +23,16 @@ const otherLangs = (Object.keys(alternates) as Lang[]).filter((l) => l !== lang)
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+{!noindex && <link rel="canonical" href={canonical} />}
 
 {
-  (Object.keys(alternates) as Lang[]).map((l) => (
-    <link rel="alternate" hreflang={languages[l].htmlLang} href={new URL(alternates[l], site).href} />
-  ))
+  !noindex &&
+    (Object.keys(alternates) as Lang[]).map((l) => (
+      <link rel="alternate" hreflang={languages[l].htmlLang} href={new URL(alternates[l], site).href} />
+    ))
 }
-<link rel="alternate" hreflang="x-default" href={new URL(alternates[defaultLang], site).href} />
+{!noindex && <link rel="alternate" hreflang="x-default" href={new URL(alternates[defaultLang], site).href} />}
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="Vitor Lima" />
