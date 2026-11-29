@@ -110,8 +110,8 @@
       }
     ],
     "education": [
-      { "title": "Graduate certificate in Process Management", "org": "FGV", "period": "[TODO: year]" },
-      { "title": "B.A. in Business Administration", "org": "UERJ", "period": "[TODO: year]" },
+      { "title": "Graduate certificate in Process Management", "org": "FGV", "period": "Jan 2019 – Oct 2019" },
+      { "title": "B.A. in Business Administration", "org": "UERJ", "period": "Feb 2011 – Jul 2015" },
       { "title": "Advanced English", "org": "", "period": "" }
     ]
   },

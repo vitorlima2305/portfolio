@@ -110,8 +110,8 @@
       }
     ],
     "education": [
-      { "title": "Especialização em Gestão de Processos", "org": "FGV", "period": "[TODO: ano]" },
-      { "title": "Bacharelado em Administração", "org": "UERJ", "period": "[TODO: ano]" },
+      { "title": "Especialização em Gestão de Processos", "org": "FGV", "period": "jan/2019 – out/2019" },
+      { "title": "Bacharelado em Administração", "org": "UERJ", "period": "fev/2011 – jul/2015" },
       { "title": "Inglês avançado", "org": "", "period": "" }
     ]
   },

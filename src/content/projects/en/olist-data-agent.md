@@ -4,7 +4,7 @@ summary: An agent that takes a plain-language question, writes the SQL, queries 
 status: em-desenvolvimento
 order: 3
 stack: [Python, LangChain, LangGraph, BigQuery, LLM]
-eta: "[TODO: expected completion, e.g. month/year]"
+eta: December 5, 2026
 
 tldr:
   problem: People who don't write SQL need someone else for every new question about the data.

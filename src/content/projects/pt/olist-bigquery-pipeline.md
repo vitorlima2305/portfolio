@@ -4,7 +4,7 @@ summary: Pipeline em Python que leva os CSVs da Olist até o BigQuery, com trata
 status: em-desenvolvimento
 order: 2
 stack: [Python, SQL, BigQuery, GCP]
-eta: "[TODO: previsão de conclusão, ex.: mês/ano]"
+eta: 5 de dezembro de 2026
 
 tldr:
   problem: Hoje o dashboard lê CSVs de uma pasta local. Não há histórico de cargas, checagem de qualidade nem uma fonte única para outros consumidores.
