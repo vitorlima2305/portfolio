@@ -91,19 +91,21 @@
         "role": "Data & BI Specialist",
         "org": "V.tal",
         "bullets": [
-          "I build data models and BI dashboards for business teams using SQL, Python and Power BI.",
-          "I automate data extraction and preparation work that used to be manual.",
-          "I apply AI (LLMs and agents) to analytics workflows.",
-          "[TODO: review these responsibilities in your own words, no internal data]"
+          "I build Power BI dashboards that support operational decisions across several business areas.",
+          "I automate data pipelines in Python, replacing manual processing with reliable loads.",
+          "I track down and fix data quality issues in large datasets, and I've integrated Apache Spark with relational databases.",
+          "I lead data governance initiatives and present recommendations to leadership through data storytelling."
         ]
       },
       {
-        "period": "[TODO: start] – [TODO: end]",
-        "role": "Commercial Analyst",
+        "period": "Jul 2015 – Mar 2023",
+        "role": "Senior Commercial Analyst",
         "org": "Light",
         "bullets": [
-          "8+ years in the commercial area.",
-          "[TODO: 1–2 lines on your responsibilities and the kind of analysis you did]"
+          "Built centralized Power BI dashboards for product and business teams.",
+          "Developed ETL pipelines that cut report generation time by 25%.",
+          "Turned business problems into KPIs and automated recurring reports, saving more than 15 hours a week.",
+          "Set data governance standards for reporting processes."
         ]
       }
     ],
@@ -129,7 +131,7 @@
     "title": "Contact",
     "text": "I'm looking for Data Specialist, Senior BI/Data Analyst or BI Lead roles. Email and LinkedIn are the fastest way to reach me.",
     "emailLabel": "Email",
-    "email": "[TODO: contact email]",
+    "email": "vitorhsl.ai@gmail.com",
     "linkedinLabel": "LinkedIn",
     "linkedin": "https://linkedin.com/in/vitorlima-dados",
     "linkedinHandle": "in/vitorlima-dados",

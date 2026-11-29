@@ -91,19 +91,21 @@
         "role": "Especialista em Dados & BI",
         "org": "V.tal",
         "bullets": [
-          "Construo modelos de dados e painéis de BI para áreas de negócio, com SQL, Python e Power BI.",
-          "Automatizo extrações e tratamentos que antes eram manuais.",
-          "Aplico IA (LLMs e agentes) em fluxos de análise.",
-          "[TODO: revise estas responsabilidades com suas palavras, sem dados internos]"
+          "Construo dashboards em Power BI que apoiam decisões operacionais de várias áreas.",
+          "Automatizo pipelines de dados em Python, trocando processamento manual por cargas confiáveis.",
+          "Investigo e corrijo problemas de qualidade em bases de grande volume, e integro Apache Spark a bancos relacionais.",
+          "Lidero iniciativas de governança de dados e apresento recomendações à liderança com storytelling."
         ]
       },
       {
-        "period": "[TODO: início] – [TODO: fim]",
-        "role": "Analista Comercial",
+        "period": "jul/2015 – mar/2023",
+        "role": "Analista Comercial Sênior",
         "org": "Light",
         "bullets": [
-          "8+ anos na área comercial.",
-          "[TODO: 1–2 linhas sobre responsabilidades e o tipo de análise que você fazia]"
+          "Construí dashboards centralizados em Power BI para times de produto e negócio.",
+          "Desenvolvi pipelines ETL que reduziram em 25% o tempo de geração de relatórios.",
+          "Traduzi desafios de negócio em KPIs e automatizei relatórios repetitivos, economizando mais de 15 horas por semana.",
+          "Implementei padrões de governança de dados nos processos de reporte."
         ]
       }
     ],
@@ -129,7 +131,7 @@
     "title": "Contato",
     "text": "Procuro vagas de Especialista em Dados, Analista de BI/Dados Sênior ou Coordenador de BI. E-mail e LinkedIn são o caminho mais rápido.",
     "emailLabel": "E-mail",
-    "email": "[TODO: e-mail de contato]",
+    "email": "vitorhsl.ai@gmail.com",
     "linkedinLabel": "LinkedIn",
     "linkedin": "https://linkedin.com/in/vitorlima-dados",
     "linkedinHandle": "in/vitorlima-dados",
