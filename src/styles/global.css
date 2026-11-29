@@ -51,11 +51,6 @@
   h4 {
     color: var(--color-fg-strong);
     line-height: 1.2;
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
   }
 
   ::selection {

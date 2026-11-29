@@ -13,8 +13,7 @@
     "menu": "Menu",
     "langNav": "Idioma",
     "switchTo": "Ver em português",
-    "newTab": "(abre em nova aba)",
-    "home": "Vitor Lima, página inicial"
+    "newTab": "(abre em nova aba)"
   },
   "nav": [
     { "id": "projetos", "label": "Projetos" },

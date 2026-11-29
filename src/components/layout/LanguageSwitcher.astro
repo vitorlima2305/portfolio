@@ -23,16 +23,18 @@ const t = useTranslations(lang);
                 class="block rounded-[5px] bg-accent-soft px-2 py-1 text-accent"
               >
                 {languages[l].short}
+                <span class="sr-only">({languages[l].label})</span>
               </span>
             ) : (
               <a
                 href={alternates[l]}
                 hreflang={languages[l].htmlLang}
                 lang={languages[l].htmlLang}
-                aria-label={useTranslations(l).a11y.switchTo}
+                title={useTranslations(l).a11y.switchTo}
                 class="block rounded-[5px] px-2 py-1 text-muted transition-colors hover:text-fg-strong"
               >
                 {languages[l].short}
+                <span class="sr-only">({languages[l].label})</span>
               </a>
             )}
           </li>
