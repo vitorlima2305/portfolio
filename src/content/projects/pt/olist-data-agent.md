@@ -4,7 +4,7 @@ summary: Agente que recebe uma pergunta em português, escreve o SQL, consulta o
 status: em-desenvolvimento
 order: 3
 stack: [Python, LangChain, LangGraph, BigQuery, LLM]
-eta: 5 de dezembro de 2026
+eta: a definir
 
 tldr:
   problem: Quem não escreve SQL depende de outra pessoa para cada pergunta nova sobre os dados.
