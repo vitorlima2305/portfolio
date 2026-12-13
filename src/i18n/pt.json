@@ -41,12 +41,16 @@
     "title": "Especialista em Dados & BI · IA aplicada",
     "place": "Rio de Janeiro",
     "headline": "Levo o dado da origem até a decisão.",
-    "pitch": "Construo pipelines em Python e SQL, modelos e dashboards em Power BI e agentes de IA que consultam o banco por você. Hoje, Especialista em Dados & BI na V.tal.",
+    "pitch": "Construo pipelines em Python e SQL, dashboards em Power BI e agentes de IA que consultam o banco por você. Hoje na V.tal.",
     "ctaProjects": "Ver projetos",
     "ctaCv": "Currículo (PDF)",
     "ctaLinkedin": "LinkedIn",
     "metricsLabel": "Em números",
     "metrics": [
+      {
+        "value": "15h+",
+        "label": "por semana economizadas automatizando relatórios"
+      },
       {
         "value": "11+",
         "label": "anos de carreira, entre área comercial e dados"
@@ -58,10 +62,6 @@
       {
         "value": "125",
         "label": "medidas DAX documentadas no dashboard"
-      },
-      {
-        "value": "15h+",
-        "label": "por semana economizadas automatizando relatórios"
       }
     ],
     "chart": {

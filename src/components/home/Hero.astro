@@ -12,18 +12,19 @@ const t = useTranslations(lang);
 const projectsId = t.nav[0]!.id;
 ---
 
-<section aria-labelledby="hero-titulo" class="wrap pt-14 sm:pt-20 lg:pt-24">
-  <div class="grid gap-14 lg:grid-cols-12 lg:gap-12">
+<section aria-labelledby="hero-titulo" class="wrap pt-8 sm:pt-20 lg:pt-24">
+  <!-- No celular os números vêm antes do gráfico; no desktop, o gráfico fica ao lado do texto -->
+  <div class="grid lg:grid-cols-12 lg:gap-x-12">
     <div class="lg:col-span-7">
       <p class="eyebrow">
         <span class="text-fg-strong">{t.hero.name}</span> · {t.hero.title} · {t.hero.place}
       </p>
-      <h1 id="hero-titulo" class="display mt-6 text-[2.6rem] sm:text-6xl lg:text-[4.25rem]">
+      <h1 id="hero-titulo" class="display mt-4 text-[2.6rem] sm:mt-6 sm:text-6xl lg:text-[4.25rem]">
         {t.hero.headline}
       </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-fg">{t.hero.pitch}</p>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-fg sm:mt-6">{t.hero.pitch}</p>
 
-      <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 sm:mt-9 sm:gap-x-7">
         <a
           href={`#${projectsId}`}
           class="inline-flex min-h-11 items-center bg-fg-strong px-5 text-[0.9375rem] font-medium text-bg transition-colors hover:bg-accent"
@@ -37,31 +38,33 @@ const projectsId = t.nav[0]!.id;
       </div>
     </div>
 
-    <div class="lg:col-span-5 lg:pt-3">
+    <div class="mt-8 lg:col-span-12 lg:row-start-2 lg:mt-20">
+      <h2 class="sr-only">{t.hero.metricsLabel}</h2>
+      <dl class="grid grid-cols-2 border-t border-line lg:grid-cols-4">
+        {
+          t.hero.metrics.map((m, i) => (
+            <div
+              class:list={[
+                'flex flex-col gap-2 border-line py-4 pr-4 sm:py-6',
+                i % 2 === 1 ? 'border-l pl-4 lg:pl-6' : '',
+                i >= 2 ? 'border-t lg:border-t-0' : '',
+                i === 2 ? 'lg:border-l lg:pl-6' : '',
+              ]}
+            >
+              <dt class="order-2 text-sm leading-snug text-muted">
+                <Text value={m.label} />
+              </dt>
+              <dd class="display num order-1 text-4xl text-fg-strong sm:text-[2.75rem]">
+                <Text value={m.value} />
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="mt-12 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:mt-0 lg:pt-3">
       <RevenueChart lang={lang} />
     </div>
   </div>
-
-  <h2 class="sr-only">{t.hero.metricsLabel}</h2>
-  <dl class="mt-16 grid grid-cols-2 border-t border-line lg:mt-20 lg:grid-cols-4">
-    {
-      t.hero.metrics.map((m, i) => (
-        <div
-          class:list={[
-            'flex flex-col gap-2 border-line py-6 pr-4',
-            i % 2 === 1 ? 'border-l pl-4 lg:pl-6' : '',
-            i >= 2 ? 'border-t lg:border-t-0' : '',
-            i === 2 ? 'lg:border-l lg:pl-6' : '',
-          ]}
-        >
-          <dt class="order-2 text-sm leading-snug text-muted">
-            <Text value={m.label} />
-          </dt>
-          <dd class="display num order-1 text-4xl text-fg-strong sm:text-[2.75rem]">
-            <Text value={m.value} />
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
 </section>

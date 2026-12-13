@@ -41,12 +41,16 @@
     "title": "Data & BI Specialist · Applied AI",
     "place": "Rio de Janeiro, Brazil",
     "headline": "I take data from source to decision.",
-    "pitch": "I build Python and SQL pipelines, Power BI models and dashboards, and AI agents that query the warehouse for you. Currently a Data & BI Specialist at V.tal.",
+    "pitch": "I build Python and SQL pipelines, Power BI dashboards and AI agents that query the warehouse for you. Now at V.tal.",
     "ctaProjects": "See projects",
     "ctaCv": "Résumé (PDF)",
     "ctaLinkedin": "LinkedIn",
     "metricsLabel": "At a glance",
     "metrics": [
+      {
+        "value": "15h+",
+        "label": "saved per week by automating reports"
+      },
       {
         "value": "11+",
         "label": "years of experience across sales operations and data"
@@ -58,10 +62,6 @@
       {
         "value": "125",
         "label": "documented DAX measures in the dashboard"
-      },
-      {
-        "value": "15h+",
-        "label": "saved per week by automating reports"
       }
     ],
     "chart": {
