@@ -2,6 +2,7 @@
 import { cvPath, useTranslations, type Lang } from '../../i18n';
 import RevenueChart from './RevenueChart.astro';
 import Text from '../ui/Text.astro';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -31,9 +32,11 @@ const projectsId = t.nav[0]!.id;
         >
           {t.hero.ctaProjects}
         </a>
-        <a href={cvPath(lang)} download class="link text-[0.9375rem]">{t.hero.ctaCv}</a>
-        <a href={t.contact.linkedin} target="_blank" rel="noopener noreferrer" class="link text-[0.9375rem]">
-          {t.hero.ctaLinkedin}<span class="sr-only"> {t.a11y.newTab}</span>
+        <a href={cvPath(lang)} download class="link inline-flex items-center gap-1.5 text-[0.9375rem]">
+          <Icon name="download" class="size-4 text-muted" />{t.hero.ctaCv}
+        </a>
+        <a href={t.contact.linkedin} target="_blank" rel="noopener noreferrer" class="link inline-flex items-center gap-1.5 text-[0.9375rem]">
+          <Icon name="linkedin" class="size-4 text-muted" />{t.hero.ctaLinkedin}<span class="sr-only"> {t.a11y.newTab}</span>
         </a>
       </div>
     </div>
@@ -54,7 +57,7 @@ const projectsId = t.nav[0]!.id;
               <dt class="order-2 text-sm leading-snug text-muted">
                 <Text value={m.label} />
               </dt>
-              <dd class="display num order-1 text-4xl text-fg-strong sm:text-[2.75rem]">
+              <dd class="display num order-1 text-4xl text-fg-strong sm:text-[2.75rem]" data-count>
                 <Text value={m.value} />
               </dd>
             </div>
@@ -68,3 +71,46 @@ const projectsId = t.nav[0]!.id;
     </div>
   </div>
 </section>
+
+<script>
+  // Os números do hero contam até o valor final, junto com as barras do gráfico.
+  // Sem JS ou com "reduzir movimento", o valor final já está no HTML.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const ease = (t: number) => 1 - Math.pow(1 - t, 4);
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el, i) => {
+      const final = el.textContent?.trim() ?? '';
+      const match = final.match(/^(\D*)(\d+)(.*)$/);
+      if (!match || el.querySelector('.todo')) return;
+      const [, prefix, digits, suffix] = match;
+      const target = Number(digits);
+      const duration = 1100;
+      const delay = 150 + i * 90;
+      el.setAttribute('aria-label', final);
+      el.textContent = `${prefix}0${suffix}`;
+      let start = 0;
+      let last = 0;
+      let done = false;
+      const finish = () => {
+        done = true;
+        el.textContent = final;
+        el.removeAttribute('aria-label');
+      };
+      const tick = (now: number) => {
+        if (done) return;
+        if (!start) start = now + delay;
+        const p = Math.min(Math.max((now - start) / duration, 0), 1);
+        // Atualiza o texto a cada ~70 ms, não a cada quadro: cada troca de texto recalcula o layout
+        if (now - last >= 70) {
+          last = now;
+          el.textContent = `${prefix}${Math.round(target * ease(p))}${suffix}`;
+        }
+        if (p < 1) requestAnimationFrame(tick);
+        else finish();
+      };
+      requestAnimationFrame(tick);
+      // Garantia: se a aba estiver em segundo plano (rAF pausado), o valor final aparece mesmo assim.
+      setTimeout(() => !done && finish(), delay + duration + 200);
+    });
+  }
+</script>

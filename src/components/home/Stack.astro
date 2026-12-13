@@ -1,6 +1,7 @@
 ---
 import { useTranslations, type Lang } from '../../i18n';
 import Section from '../ui/Section.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -8,14 +9,19 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+// Na ordem dos grupos em i18n: Dados & Engenharia, BI, IA, Cloud
+const icons: IconName[] = ['database', 'chart', 'bot', 'cloud'];
 ---
 
 <Section id={t.nav[3]!.id} title={t.stack.title} intro={t.stack.intro}>
   <dl class="border-b border-line">
     {
-      t.stack.groups.map((g) => (
+      t.stack.groups.map((g, i) => (
         <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-8">
-          <dt class="text-sm text-muted sm:pt-0.5">{g.title}</dt>
+          <dt class="flex items-center gap-2 text-sm text-muted sm:pt-0.5">
+            <Icon name={icons[i] ?? 'database'} class="size-4" />
+            {g.title}
+          </dt>
           <dd class="text-fg-strong">{g.items.join(', ')}</dd>
         </div>
       ))

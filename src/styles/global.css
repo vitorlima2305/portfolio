@@ -5,9 +5,21 @@
   - Hierarquia por tipografia e linhas finas, não por caixas.
   - Serifa (Newsreader) nos títulos; Inter no texto e nos números (algarismos tabulares).
   - Fundo azul-marinho bem escuro, texto cinza claro, UM destaque (teal) só para dado,
-    link em foco/hover e estado "em andamento". Nada de gradiente, brilho ou vidro.
+    link em foco/hover e estado "em andamento". Nada de gradiente decorativo nem vidro.
+  - Movimento com propósito (ver CLAUDE.md): tokens abaixo, só transform/opacity, reduced-motion respeitado.
   Contraste conferido (WCAG AA) sobre --color-bg.
 */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 160ms;
+  --dur-ui: 240ms;
+  --dur-intro: 900ms;
+  --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -20px rgb(0 0 0 / 0.7),
+    0 8px 16px -8px rgb(0 0 0 / 0.5);
+  --shadow-panel-hover: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 36px 64px -24px rgb(0 0 0 / 0.8),
+    0 0 0 1px rgb(69 209 193 / 0.35);
+}
 @theme {
   --color-bg: #0b111c;
   --color-raise: #111a28;
@@ -132,6 +144,130 @@
     padding: 0.05em 0.35em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+  }
+
+  /* ---------- Movimento ---------- */
+
+  /* Hero: barras crescem de baixo, em cascata (atraso definido por --i) */
+  .bar-grow {
+    transform-origin: bottom;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar-grow {
+      animation: bar-grow var(--dur-intro) var(--ease-out) both;
+      animation-delay: calc(120ms + var(--i, 0) * 28ms);
+    }
+    .peak-label {
+      animation: fade-up 420ms var(--ease-out) both;
+      animation-delay: 900ms;
+    }
+    .peak-glow::after {
+      animation: glow-in 700ms var(--ease-out) both;
+      animation-delay: 760ms;
+    }
+  }
+  @keyframes bar-grow {
+    from {
+      transform: scaleY(0.04);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes glow-in {
+    from {
+      opacity: 0;
+    }
+  }
+  /* Brilho do pico: uma sombra teal, só nessa barra (em ::after para animar à parte) */
+  .peak-glow {
+    position: relative;
+  }
+  .peak-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow:
+      0 0 24px 2px rgb(69 209 193 / 0.45),
+      0 0 64px 8px rgb(69 209 193 / 0.18);
+  }
+
+  /* Painel com profundidade para prints reais */
+  .panel {
+    box-shadow: var(--shadow-panel);
+    transition:
+      transform var(--dur-ui) var(--ease-out),
+      box-shadow var(--dur-ui) var(--ease-out);
+  }
+  .panel img {
+    transition: transform 600ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .panel {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-panel-hover);
+    }
+    .group:hover .panel img {
+      transform: scale(1.015);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel,
+    .panel img {
+      transition: box-shadow var(--dur-ui) ease;
+    }
+    .group:hover .panel,
+    .group:hover .panel img {
+      transform: none;
+    }
+  }
+
+  /* Linha do tempo: o traço se desenha e cada etapa acende quando entra na tela.
+     Sem JS (ou com reduced-motion), tudo já aparece no estado final. */
+  .js-motion .tl-step .tl-line {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 700ms var(--ease-out) 150ms;
+  }
+  .js-motion .tl-step .tl-node {
+    transform: scale(0.85);
+    opacity: 0.4;
+    transition:
+      transform 360ms var(--ease-out),
+      opacity 360ms var(--ease-out),
+      color 360ms ease,
+      border-color 360ms ease;
+  }
+  .js-motion .tl-step .tl-body {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 420ms var(--ease-out) 80ms,
+      transform 420ms var(--ease-out) 80ms;
+  }
+  .js-motion .tl-step.is-in .tl-line {
+    transform: scaleY(1);
+  }
+  .js-motion .tl-step.is-in .tl-node {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .js-motion .tl-step.is-in .tl-body {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js-motion .tl-step .tl-line,
+    .js-motion .tl-step .tl-node,
+    .js-motion .tl-step .tl-body {
+      transform: none;
+      opacity: 1;
+      transition: none;
+    }
   }
 
   /* Lista com traço curto */

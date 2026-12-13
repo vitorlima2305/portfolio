@@ -2,6 +2,7 @@
 import { isUrl, useTranslations, type Lang } from '../../i18n';
 import Section from '../ui/Section.astro';
 import Text from '../ui/Text.astro';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -28,7 +29,8 @@ const hasEmail = c.email.includes('@') && !c.email.startsWith('[TODO');
   <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem]">
     {
       isUrl(c.linkedin) && (
-        <li>
+        <li class="flex items-center gap-2">
+          <Icon name="linkedin" class="size-4 text-muted" />
           <span class="text-muted">{c.linkedinLabel}</span>{' '}
           <a href={c.linkedin} target="_blank" rel="noopener noreferrer" class="link">
             {c.linkedinHandle}<span class="sr-only"> {t.a11y.newTab}</span>
@@ -36,7 +38,8 @@ const hasEmail = c.email.includes('@') && !c.email.startsWith('[TODO');
         </li>
       )
     }
-    <li>
+    <li class="flex items-center gap-2">
+      <Icon name="github" class="size-4 text-muted" />
       <span class="text-muted">{c.githubLabel}</span>{' '}
       {
         isUrl(c.github) ? (

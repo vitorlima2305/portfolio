@@ -52,7 +52,8 @@ const rest = projects.filter((x) => !featured.includes(x));
             </dl>
           )}
 
-          <a href={href} class="group mt-6 block border border-line transition-colors hover:border-line-strong" tabindex="-1" aria-hidden="true">
+          <a href={href} class="group mt-8 block" tabindex="-1" aria-hidden="true">
+            <div class="panel overflow-hidden rounded-[3px] border border-line">
             <Picture
               src={cover.src}
               alt=""
@@ -62,6 +63,7 @@ const rest = projects.filter((x) => !featured.includes(x));
               class="h-auto w-full"
               loading="lazy"
             />
+            </div>
           </a>
           <div class="mt-6 grid gap-6 sm:grid-cols-[1fr_auto]">
             <div>

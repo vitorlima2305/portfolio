@@ -34,6 +34,8 @@ const enableAnalytics = import.meta.env.PROD && process.env.VERCEL === '1';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b111c" />
     <meta name="generator" content={Astro.generator} />
+    <!-- Liga as animações que dependem de JS (linha do tempo). Sem JS, tudo aparece no estado final. -->
+    <script is:inline>document.documentElement.classList.add('js-motion')</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />

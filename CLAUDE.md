@@ -100,9 +100,19 @@ Direção: **relatório de dados editorial** (redesign de dez/2026, com a skill 
   assimétrica (título à esquerda, conteúdo à direita) via `components/ui/Section.astro`.
 - Evidência real no topo: o gráfico do hero usa a receita mensal calculada dos CSVs da Olist (mesma regra do
   dashboard). Se mudar a regra, recalcule `src/data/olist-monthly.json` e rode `npm run og`.
-- Sem animação de entrada; só transições curtas de hover/foco.
+- Profundidade e movimento (dez/2026, a pedido do Vitor, para tirar o ar "flat"; skills `frontend-design`,
+  `find-animation-opportunities` e `improve-animations`):
+  - Movimento com propósito, ligado ao dado. Um momento orquestrado no carregamento do hero (barras do gráfico
+    crescem, números contam até o valor, pico acende com brilho teal). A linha do tempo de "Como eu trabalho"
+    se desenha ao rolar. Nada de fade-in em todas as seções.
+  - Curvas e durações vêm dos tokens `--ease-out`, `--ease-in-out` e `--dur-*` em `global.css`. Só `transform`
+    e `opacity` (exceção: `clip-path`). Hover com movimento só dentro de `@media (hover: hover) and (pointer: fine)`.
+  - `prefers-reduced-motion`: sem deslocamento, tudo aparece no estado final.
+  - Sombra (`--shadow-panel`) só em mídia real (prints do dashboard), não em blocos de texto.
+  - Ícones: SVG de traço fino em `components/ui/Icon.astro` (desenho no estilo Lucide), `aria-hidden`, sempre ao
+    lado de texto. Nunca emoji.
 - Proibido (cara de site de IA): cards com borda arredondada para tudo, pílulas/tags, fonte mono em rótulos,
-  seções numeradas "01.", grade/brilho de fundo, gradientes, glassmorphism, blobs, emojis como ícone,
+  seções numeradas "01.", grade de fundo, gradientes decorativos, glassmorphism, blobs, emojis como ícone,
   fade-in em tudo, grade de 3 cards iguais.
 
 ## Padrão de qualidade

@@ -3,6 +3,7 @@ import { projectPath, useTranslations, type Lang } from '../../i18n';
 import { slugOf, type Project } from '../../lib/projects';
 import Section from '../ui/Section.astro';
 import StatusBadge from '../ui/StatusBadge.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -13,23 +14,37 @@ const { lang, projects } = Astro.props;
 const t = useTranslations(lang);
 const bySlug = new Map(projects.map((p) => [slugOf(p), p]));
 const steps = t.howIWork.steps;
+// Um ícone por etapa, na ordem da história: dado bruto → pipeline → dashboard → agente
+const icons: IconName[] = ['table', 'workflow', 'chart', 'bot'];
 ---
 
 <Section id={t.nav[1]!.id} title={t.howIWork.title} intro={t.howIWork.intro}>
-  <!-- Linha do tempo: a ordem das etapas é a própria história, do CSV ao agente -->
-  <ol class="max-w-2xl">
+  <!-- Linha do tempo: a ordem das etapas é a própria história, do CSV ao agente.
+       O traço se desenha e cada etapa acende ao entrar na tela (CSS em global.css, classes tl-*). -->
+  <ol class="max-w-2xl" data-timeline>
     {
       steps.map((step, i) => {
         const project = step.project ? bySlug.get(step.project) : undefined;
+        const active = project?.data.status === 'em-andamento' || project?.data.status === 'concluido';
         return (
-          <li class="relative grid grid-cols-[1.5rem_1fr] gap-x-4 pb-10 last:pb-0 sm:gap-x-6">
+          <li class="tl-step relative grid grid-cols-[2.75rem_1fr] gap-x-4 pb-10 last:pb-0 sm:gap-x-6">
             {i < steps.length - 1 && (
-              <span class="absolute top-9 bottom-1 left-3 w-px bg-line-strong" aria-hidden="true" />
+              <span class="tl-line absolute top-12 bottom-1 left-[1.375rem] w-px bg-line-strong" aria-hidden="true" />
             )}
-            <span class="display num text-center text-2xl text-muted" aria-hidden="true">{i + 1}</span>
-            <div>
+            <span
+              class:list={[
+                'tl-node relative grid size-11 place-items-center rounded-full border bg-raise',
+                active ? 'border-accent/60 text-accent' : 'border-line-strong text-fg-strong',
+              ]}
+              aria-hidden="true"
+            >
+              <Icon name={icons[i] ?? 'database'} class="size-5" />
+            </span>
+            <div class="tl-body pt-1.5">
               <div class="flex flex-col items-start gap-y-1 sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
-                <h3 class="display text-2xl text-fg-strong">{step.title}</h3>
+                <h3 class="display text-2xl text-fg-strong">
+                  <span class="sr-only">{i + 1}. </span>{step.title}
+                </h3>
                 {project && <StatusBadge status={project.data.status} lang={lang} />}
               </div>
               <p class="mt-2 text-[0.9375rem] leading-relaxed text-fg">{step.text}</p>
@@ -47,3 +62,25 @@ const steps = t.howIWork.steps;
     }
   </ol>
 </Section>
+
+<script>
+  // Acende cada etapa quando ela entra na tela. A classe js-motion (BaseLayout) só existe com JS,
+  // então sem JS tudo aparece no estado final.
+  const steps = document.querySelectorAll<HTMLElement>('[data-timeline] .tl-step');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px', threshold: 0.2 },
+    );
+    steps.forEach((s) => io.observe(s));
+  } else {
+    steps.forEach((s) => s.classList.add('is-in'));
+  }
+</script>
