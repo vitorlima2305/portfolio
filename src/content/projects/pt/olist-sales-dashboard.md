@@ -61,8 +61,10 @@ results:
       label: de receita em jan–ago/2018 sobre jan–ago/2017
     - value: 4,29 → 2,27
       label: nota média do pedido no prazo vs. do pedido atrasado
+      highlight: true
     - value: 67%
       label: da receita vem dos 10% de vendedores que mais faturam
+      highlight: true
   findings:
     - O Sudeste concentra 65% da receita. Os sellers de SP geram 64% do GMV.
     - O prazo médio de entrega é 12,5 dias, de 8,7 dias em SP a 29,9 em RR. No total, 93,2% dos pedidos chegam no prazo.

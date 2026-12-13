@@ -68,6 +68,8 @@ Edite `src/i18n/pt.json` e `src/i18n/en.json`. O EN precisa ter **as mesmas chav
 - A ordem das seções é fixa no `CaseLayout`: TL;DR → papel e stack → contexto e dados (corpo do Markdown +
   `context`) → arquitetura → decisões → resultados **ou** status e previsão → aprendizados e próximos passos → links.
 - `em-desenvolvimento` **não pode** ter `results` e **precisa** de `eta`. O build falha se isso for violado.
+- `highlight: true` numa métrica de `results.metrics` faz o número aparecer grande no destaque do projeto na home.
+  Use em no máximo duas, e marque as mesmas em PT e EN.
 - Decisão ainda não tomada: `open: true` (mostra o selo "em aberto").
 - Prints do dashboard: exportados do Power BI Desktop (Arquivo → Exportar → Exportar em PDF) e convertidos em PNG
   com PyMuPDF (`pip install pymupdf`). Os atuais foram recortados abaixo do cabeçalho do relatório.

@@ -29,9 +29,30 @@ const rest = projects.filter((x) => !featured.includes(x));
       const d = project.data;
       const href = projectPath(lang, slugOf(project));
       const cover = d.results!.media[0]!;
+      const highlights = d.results!.metrics.filter((m) => m.highlight);
       return (
         <article aria-labelledby={`p-${slugOf(project)}`}>
-          <a href={href} class="group block border border-line transition-colors hover:border-line-strong" tabindex="-1" aria-hidden="true">
+          <StatusBadge status={d.status} lang={lang} />
+          <h3 id={`p-${slugOf(project)}`} class="display mt-3 text-3xl sm:text-4xl">
+            <a href={href} class="transition-colors hover:text-accent">{d.title}</a>
+          </h3>
+
+          {highlights.length > 0 && (
+            <dl class="mt-6 grid border-t border-line sm:grid-cols-[3fr_2fr]">
+              {highlights.map((m, i) => (
+                <div class:list={['flex flex-col gap-2 border-line py-5 sm:pr-6', i > 0 && 'border-t sm:border-t-0 sm:border-l sm:pl-6']}>
+                  <dt class="order-2 text-sm leading-snug text-muted">
+                    <Text value={m.label} />
+                  </dt>
+                  <dd class="display num order-1 text-[2.5rem] text-fg-strong sm:text-5xl">
+                    <Text value={m.value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <a href={href} class="group mt-6 block border border-line transition-colors hover:border-line-strong" tabindex="-1" aria-hidden="true">
             <Picture
               src={cover.src}
               alt=""
@@ -44,14 +65,12 @@ const rest = projects.filter((x) => !featured.includes(x));
           </a>
           <div class="mt-6 grid gap-6 sm:grid-cols-[1fr_auto]">
             <div>
-              <StatusBadge status={d.status} lang={lang} />
-              <h3 id={`p-${slugOf(project)}`} class="display mt-3 text-3xl sm:text-4xl">
-                <a href={href} class="transition-colors hover:text-accent">{d.title}</a>
-              </h3>
-              <p class="mt-3 max-w-2xl text-fg">{d.summary}</p>
-              <p class="mt-4 max-w-2xl text-[0.9375rem] text-fg">
-                <span class="font-medium text-fg-strong">{p.keyResult}:</span> <Text value={d.tldr.result} />
-              </p>
+              <p class="max-w-2xl text-fg">{d.summary}</p>
+              {highlights.length === 0 && (
+                <p class="mt-4 max-w-2xl text-[0.9375rem] text-fg">
+                  <span class="font-medium text-fg-strong">{p.keyResult}:</span> <Text value={d.tldr.result} />
+                </p>
+              )}
               <p class="mt-4 text-sm text-muted">{d.stack.join(' · ')}</p>
             </div>
             <div class="flex items-start gap-6 text-[0.9375rem] sm:flex-col sm:items-end sm:gap-2">

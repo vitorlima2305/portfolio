@@ -15,6 +15,8 @@ import { z } from 'astro/zod';
 const metric = z.object({
   value: z.string(),
   label: z.string(),
+  /** true = aparece em número grande no destaque do projeto na home. */
+  highlight: z.boolean().default(false),
 });
 
 const projects = defineCollection({

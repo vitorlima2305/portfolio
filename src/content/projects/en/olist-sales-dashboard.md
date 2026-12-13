@@ -61,8 +61,10 @@ results:
       label: revenue in Jan–Aug 2018 vs. Jan–Aug 2017
     - value: 4.29 → 2.27
       label: average rating, on-time vs. late orders
+      highlight: true
     - value: 67%
       label: of revenue comes from the top 10% of sellers
+      highlight: true
   findings:
     - The Southeast accounts for 65% of revenue. Sellers based in São Paulo generate 64% of GMV.
     - Average delivery time is 12.5 days, ranging from 8.7 days in SP to 29.9 in RR. Overall, 93.2% of orders arrive on time.
