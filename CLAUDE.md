@@ -109,11 +109,14 @@ Edite `src/i18n/pt.json` e `src/i18n/en.json`. O EN precisa ter **as mesmas chav
   aspas duplas quebram no PowerShell 5.1, então use `git commit -F arquivo.txt`.
 - O git deste repositório usa um e-mail provisório (`todo-trocar-email@example.invalid`). Troque antes do primeiro push.
 
-## Deploy (quando o Vitor autorizar)
-1. Criar o repositório no GitHub e fazer `git push`.
-2. Na Vercel: Add New → Project → importar o repositório. Ela detecta Astro (build `npm run build`, saída `dist`).
-3. Ativar Analytics no painel do projeto na Vercel (sem cookies).
-4. Atualizar `site` em `astro.config.mjs` com a URL final e rodar `npm run og` se o texto mudar.
+## Deploy
+- Repositório: https://github.com/vitorlima2305/portfolio (público, branch `main`).
+- Hospedagem: projeto `vitorlima` na Vercel (time `vitorhsl_ai`, plano Hobby), conectado ao repositório.
+  Cada `git push` na `main` publica sozinho. Preset Astro, build `npm run build`, saída `dist`.
+- Endereço: https://vitorlima.vercel.app (o mesmo valor está em `site` no `astro.config.mjs`).
+- Vercel Analytics: ativar no painel do projeto (aba Analytics). O código só carrega o script no build da Vercel.
+- Domínio próprio, se houver: adicionar em Settings → Domains na Vercel e atualizar `site` em `astro.config.mjs`.
+- Antes de publicar mudanças de texto: `npm run build` local sem erros.
 
 ## Futuro: chat "Pergunte ao meu portfólio"
 `components/home/AskPortfolio.astro` é só a casca visual. Quando o agente (projeto 3) existir:
