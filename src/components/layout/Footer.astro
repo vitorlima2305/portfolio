@@ -10,14 +10,12 @@ const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-line">
-  <div
-    class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8"
-  >
-    <div class="space-y-1">
+<footer class="mt-24 border-t border-line">
+  <div class="wrap flex flex-col gap-4 py-10 text-sm text-muted md:flex-row md:items-end md:justify-between">
+    <div class="max-w-xl space-y-1">
       <p>© {year} Vitor Lima. {t.footer.built}</p>
-      <p class="text-xs">{t.footer.data}</p>
+      <p>{t.footer.data}</p>
     </div>
-    <a href="#top" class="link self-start font-mono text-xs md:self-auto">{t.footer.top} ↑</a>
+    <a href="#top" class="link self-start md:self-auto">{t.footer.top}</a>
   </div>
 </footer>

@@ -1,0 +1,105 @@
+---
+/**
+ * Receita mensal real da Olist (jan/2017–ago/2018), calculada dos CSVs públicos
+ * com a mesma regra do dashboard (pedidos válidos, preço dos itens, sem frete).
+ * Os números ficam em src/data/olist-monthly.json.
+ * Barras em HTML (não SVG) para os rótulos manterem tamanho legível no celular.
+ */
+import data from '../../data/olist-monthly.json';
+import { projectPath, useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const c = t.hero.chart;
+
+const months = data.months;
+const max = 1_250_000; // topo do eixo, com folga para o rótulo do pico
+const peak = months.reduce((a, b) => (b.revenue > a.revenue ? b : a));
+
+const label = (ym: string) => {
+  const [y, m] = ym.split('-');
+  return `${c.monthNames[Number(m) - 1]}/${y!.slice(2)}`;
+};
+const money = (v: number, digits = 2) =>
+  (v / 1_000_000).toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+const full = (v: number) =>
+  v.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US', { maximumFractionDigits: 0 });
+
+// Rótulos do eixo X só em alguns meses, para não poluir
+const tickMonths = new Set(['2017-01', '2017-07', '2018-01', '2018-08']);
+const gridLines = [0.5, 1.0];
+---
+
+<figure class="w-full">
+  <figcaption class="mb-5">
+    <p class="text-sm font-medium text-fg-strong">{c.title}</p>
+    <p class="eyebrow">{c.unit}</p>
+  </figcaption>
+
+  <div class="relative h-44 sm:h-52" role="img" aria-label={c.srSummary}>
+    {
+      gridLines.map((g) => (
+        <div class="absolute inset-x-0 border-t border-line" style={`bottom: ${(g * 1_000_000 * 100) / max}%`} aria-hidden="true">
+          <span class="num absolute -top-2.5 right-0 bg-bg pl-2 text-xs text-muted">{money(g * 1_000_000, 1)}</span>
+        </div>
+      ))
+    }
+    <div class="absolute inset-0 flex items-end gap-[3px] pr-10 sm:gap-1" aria-hidden="true">
+      {
+        months.map((m) => {
+          const isPeak = m.month === peak.month;
+          return (
+            <div class="relative flex h-full flex-1 items-end">
+              <div
+                class:list={['w-full', isPeak ? 'bg-accent' : 'bg-line-strong']}
+                style={`height: ${(m.revenue * 100) / max}%`}
+              />
+              {isPeak && (
+                <span class="num absolute left-1/2 w-max -translate-x-1/2 text-xs text-fg-strong" style={`bottom: calc(${(m.revenue * 100) / max}% + 6px)`}>
+                  {c.peak} · {money(m.revenue, 1)}
+                </span>
+              )}
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <div class="mt-2 flex gap-[3px] pr-10 sm:gap-1" aria-hidden="true">
+    {
+      months.map((m) => (
+        <span class="num flex-1 text-center text-[0.6875rem] whitespace-nowrap text-muted">{tickMonths.has(m.month) ? label(m.month) : ''}</span>
+      ))
+    }
+  </div>
+
+  <!-- sr-only não funciona direto em <table>; por isso o div em volta -->
+  <div class="sr-only">
+  <table>
+    <caption>{c.title} ({c.unit})</caption>
+    <thead>
+      <tr><th scope="col">{c.tableMonth}</th><th scope="col">{c.tableRevenue}</th></tr>
+    </thead>
+    <tbody>
+      {
+        months.map((m) => (
+          <tr><th scope="row">{label(m.month)}</th><td>{full(m.revenue)}</td></tr>
+        ))
+      }
+    </tbody>
+  </table>
+  </div>
+
+  <p class="mt-5 text-sm text-muted">
+    {c.caption}
+    <a href={projectPath(lang, 'olist-sales-dashboard')} class="link ml-1 whitespace-nowrap">{c.link}</a>
+  </p>
+</figure>

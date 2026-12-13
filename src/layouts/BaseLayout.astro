@@ -1,9 +1,8 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/jetbrains-mono';
+import '../styles/fonts.css';
 import '../styles/global.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import monoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+import serifLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import Analytics from '@vercel/analytics/astro';
 
 import Seo from '../components/layout/Seo.astro';
@@ -33,11 +32,11 @@ const enableAnalytics = import.meta.env.PROD && process.env.VERCEL === '1';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a1120" />
+    <meta name="theme-color" content="#0b111c" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Seo
       title={title}
@@ -48,14 +47,11 @@ const enableAnalytics = import.meta.env.PROD && process.env.VERCEL === '1';
       type={type}
       noindex={noindex}
     />
-    <script is:inline>
-      document.documentElement.classList.add('js');
-    </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a
       href="#conteudo"
-      class="sr-only z-50 rounded-md bg-accent px-4 py-2 font-medium text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="sr-only z-50 bg-fg-strong px-4 py-2 font-medium text-bg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >{t.a11y.skip}</a
     >
     <Header lang={lang} alternates={alternates} />
@@ -63,10 +59,6 @@ const enableAnalytics = import.meta.env.PROD && process.env.VERCEL === '1';
       <slot />
     </main>
     <Footer lang={lang} />
-
-    <script>
-      import '../scripts/reveal';
-    </script>
     {enableAnalytics && <Analytics />}
   </body>
 </html>

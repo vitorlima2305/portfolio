@@ -1,0 +1,106 @@
+{
+ "source": "Brazilian E-Commerce Public Dataset by Olist (Kaggle, CC BY-NC-SA 4.0)",
+ "rule": "GMV = soma do preço dos itens em pedidos válidos (exclui cancelados e indisponíveis), por mês da compra",
+ "months": [
+  {
+   "month": "2017-01",
+   "revenue": 120098.27,
+   "orders": 787
+  },
+  {
+   "month": "2017-02",
+   "revenue": 244959.35,
+   "orders": 1718
+  },
+  {
+   "month": "2017-03",
+   "revenue": 368341.32,
+   "orders": 2617
+  },
+  {
+   "month": "2017-04",
+   "revenue": 353842.98,
+   "orders": 2377
+  },
+  {
+   "month": "2017-05",
+   "revenue": 503159.19,
+   "orders": 3640
+  },
+  {
+   "month": "2017-06",
+   "revenue": 429916.61,
+   "orders": 3205
+  },
+  {
+   "month": "2017-07",
+   "revenue": 492287.3,
+   "orders": 3946
+  },
+  {
+   "month": "2017-08",
+   "revenue": 568245.79,
+   "orders": 4272
+  },
+  {
+   "month": "2017-09",
+   "revenue": 621415.91,
+   "orders": 4227
+  },
+  {
+   "month": "2017-10",
+   "revenue": 660179.62,
+   "orders": 4547
+  },
+  {
+   "month": "2017-11",
+   "revenue": 1003862.14,
+   "orders": 7421
+  },
+  {
+   "month": "2017-12",
+   "revenue": 742183.79,
+   "orders": 5618
+  },
+  {
+   "month": "2018-01",
+   "revenue": 945456.29,
+   "orders": 7187
+  },
+  {
+   "month": "2018-02",
+   "revenue": 837895.43,
+   "orders": 6624
+  },
+  {
+   "month": "2018-03",
+   "revenue": 981051.06,
+   "orders": 7168
+  },
+  {
+   "month": "2018-04",
+   "revenue": 993592.98,
+   "orders": 6919
+  },
+  {
+   "month": "2018-05",
+   "revenue": 992871.75,
+   "orders": 6833
+  },
+  {
+   "month": "2018-06",
+   "revenue": 863265.53,
+   "orders": 6145
+  },
+  {
+   "month": "2018-07",
+   "revenue": 878044.27,
+   "orders": 6233
+  },
+  {
+   "month": "2018-08",
+   "revenue": 848860.1,
+   "orders": 6421
+  }
+ ]
+}

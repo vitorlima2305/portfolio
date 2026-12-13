@@ -14,33 +14,19 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section aria-labelledby="ask-titulo" class="pb-20 sm:pb-28">
-  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-    <div class="rounded-xl border border-dashed border-line-strong p-5 sm:p-6" data-reveal>
-      <div class="flex flex-wrap items-center gap-3">
-        <h2 id="ask-titulo" class="text-base font-semibold">{t.ask.title}</h2>
-        <span class="rounded-full border border-line-strong px-2 py-0.5 font-mono text-[0.7rem] text-muted">
-          {t.ask.badge}
-        </span>
-      </div>
-      <p class="mt-2 max-w-2xl text-sm text-muted">{t.ask.text}</p>
-
-      <div
-        role="img"
-        aria-label={t.ask.label}
-        class="mt-5 flex items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3"
-      >
-        <span aria-hidden="true" class="font-mono text-sm text-accent">&gt;</span>
-        <span class="flex-1 truncate text-sm text-muted">{t.ask.example}</span>
-        <span
-          aria-hidden="true"
-          class="grid size-7 shrink-0 place-items-center rounded-md border border-line text-muted"
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </span>
-      </div>
+<section aria-labelledby="ask-titulo" class="wrap mt-24">
+  <div class="grid gap-6 border-t border-dashed border-line-strong pt-8 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-4">
+      <h2 id="ask-titulo" class="text-[0.9375rem] font-medium text-fg-strong">
+        {t.ask.title} <span class="font-normal text-muted">· {t.ask.badge}</span>
+      </h2>
+    </div>
+    <div class="lg:col-span-8">
+      <p class="max-w-xl text-[0.9375rem] text-muted">{t.ask.text}</p>
+      <p role="img" aria-label={t.ask.label} class="mt-5 flex items-baseline gap-3 border-b border-line pb-3">
+        <span aria-hidden="true" class="text-muted">↳</span>
+        <span aria-hidden="true" class="display text-xl text-muted italic">{t.ask.example}</span>
+      </p>
     </div>
   </div>
 </section>

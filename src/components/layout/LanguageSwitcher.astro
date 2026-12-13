@@ -10,18 +10,20 @@ const { lang, alternates } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<nav aria-label={t.a11y.langNav} class="font-mono text-xs">
-  <ul class="flex items-center rounded-md border border-line p-0.5">
+<nav aria-label={t.a11y.langNav} class="text-sm">
+  <ul class="flex items-center">
     {
-      langs.map((l) => {
+      langs.map((l, i) => {
         const current = l === lang;
         return (
-          <li>
+          <li class="flex items-center">
+            {i > 0 && (
+              <span aria-hidden="true" class="px-1.5 text-line-strong">
+                /
+              </span>
+            )}
             {current ? (
-              <span
-                aria-current="true"
-                class="block rounded-[5px] bg-accent-soft px-2 py-1 text-accent"
-              >
+              <span aria-current="true" class="py-2 font-medium text-fg-strong">
                 {languages[l].short}
                 <span class="sr-only">({languages[l].label})</span>
               </span>
@@ -31,7 +33,7 @@ const t = useTranslations(lang);
                 hreflang={languages[l].htmlLang}
                 lang={languages[l].htmlLang}
                 title={useTranslations(l).a11y.switchTo}
-                class="block rounded-[5px] px-2 py-1 text-muted transition-colors hover:text-fg-strong"
+                class="py-2 text-muted transition-colors hover:text-fg-strong"
               >
                 {languages[l].short}
                 <span class="sr-only">({languages[l].label})</span>

@@ -17,17 +17,17 @@ const { media, todo, openLabel, newTabLabel } = Astro.props;
 const full = await Promise.all(media.map((m) => getImage({ src: m.src, width: 2400, format: 'webp' })));
 ---
 
-<div class="space-y-6">
+<div class="space-y-10">
   {
     media.map((m, i) => (
-      <figure class="overflow-hidden rounded-lg border border-line bg-surface">
-        <a href={full[i]!.src} target="_blank" rel="noopener" class="block">
+      <figure>
+        <a href={full[i]!.src} target="_blank" rel="noopener" class="block border border-line transition-colors hover:border-line-strong">
           <Picture
             src={m.src}
             alt={m.alt}
             formats={['avif', 'webp']}
             widths={[480, 800, 1200, 1600]}
-            sizes="(min-width: 768px) 720px, 100vw"
+            sizes="(min-width: 1024px) 760px, 100vw"
             class="h-auto w-full"
             loading="lazy"
           />
@@ -36,10 +36,10 @@ const full = await Promise.all(media.map((m) => getImage({ src: m.src, width: 24
           </span>
         </a>
         {m.caption && (
-          <figcaption class="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 text-sm text-muted">
+          <figcaption class="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted">
             <span>{m.caption}</span>
-            <a href={full[i]!.src} target="_blank" rel="noopener" class="link font-mono text-xs" aria-hidden="true" tabindex="-1">
-              {openLabel} ↗
+            <a href={full[i]!.src} target="_blank" rel="noopener" class="link" aria-hidden="true" tabindex="-1">
+              {openLabel}
             </a>
           </figcaption>
         )}
@@ -48,13 +48,13 @@ const full = await Promise.all(media.map((m) => getImage({ src: m.src, width: 24
   }
   {
     todo.length > 0 && (
-      <div class="grid gap-4 sm:grid-cols-2">
+      <ul class="space-y-3">
         {todo.map((item) => (
-          <div class="grid aspect-video place-items-center rounded-lg border border-dashed border-line-strong bg-surface p-6 text-center text-sm">
+          <li class="border border-dashed border-line-strong px-4 py-6 text-center text-sm">
             <Text value={item} />
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     )
   }
 </div>

@@ -3,13 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { homePath, useTranslations, type Lang } from '../../i18n';
 import { getProjects } from '../../lib/projects';
 import Hero from './Hero.astro';
-import ProjectCard from './ProjectCard.astro';
+import Projects from './Projects.astro';
 import HowIWork from './HowIWork.astro';
 import Experience from './Experience.astro';
 import Stack from './Stack.astro';
 import Contact from './Contact.astro';
 import AskPortfolio from './AskPortfolio.astro';
-import Section from '../ui/Section.astro';
 
 interface Props {
   lang: Lang;
@@ -23,19 +22,7 @@ const alternates = { pt: homePath('pt'), en: homePath('en') };
 
 <BaseLayout title={t.meta.homeTitle} description={t.meta.homeDescription} lang={lang} alternates={alternates}>
   <Hero lang={lang} />
-
-  <Section id={t.nav[0]!.id} kicker={t.projects.kicker} title={t.projects.title} intro={t.projects.intro}>
-    <ul class="grid gap-4 lg:grid-cols-3">
-      {
-        projects.map((project, i) => (
-          <li>
-            <ProjectCard project={project} lang={lang} index={i} />
-          </li>
-        ))
-      }
-    </ul>
-  </Section>
-
+  <Projects lang={lang} projects={projects} />
   <HowIWork lang={lang} projects={projects} />
   <Experience lang={lang} />
   <Stack lang={lang} />

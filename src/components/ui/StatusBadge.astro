@@ -10,26 +10,15 @@ interface Props {
 const { status, lang, class: className } = Astro.props;
 const t = useTranslations(lang);
 
-const styles = {
-  concluido: 'border-accent/40 bg-accent-soft text-accent',
-  'em-andamento': 'border-accent/40 text-accent',
-  'em-desenvolvimento': 'border-dashed border-line-strong text-muted',
-} as const;
-
-const dots = {
-  concluido: 'bg-accent',
-  'em-andamento': 'bg-accent/60 ring-2 ring-accent/25',
+// Um ponto e um texto. Cheio = em andamento/concluído; vazado = em desenvolvimento.
+const dot = {
+  concluido: 'bg-fg-strong',
+  'em-andamento': 'bg-accent',
   'em-desenvolvimento': 'border border-muted',
 } as const;
 ---
 
-<span
-  class:list={[
-    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[0.7rem] leading-5 whitespace-nowrap',
-    styles[status],
-    className,
-  ]}
->
-  <span aria-hidden="true" class:list={['size-1.5 rounded-full', dots[status]]}></span>
+<span class:list={['inline-flex items-center gap-2 text-sm whitespace-nowrap text-muted', className]}>
+  <span aria-hidden="true" class:list={['size-[7px] rounded-full', dot[status]]}></span>
   {t.status[status]}
 </span>

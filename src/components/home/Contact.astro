@@ -10,43 +10,43 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const c = t.contact;
-
-const email = c.email;
-const rows = [
-  {
-    label: c.emailLabel,
-    href: email.includes('@') && !email.startsWith('[TODO') ? `mailto:${email}` : undefined,
-    text: email,
-    external: false,
-  },
-  { label: c.linkedinLabel, href: isUrl(c.linkedin) ? c.linkedin : undefined, text: c.linkedinHandle, external: true },
-  { label: c.githubLabel, href: isUrl(c.github) ? c.github : undefined, text: c.githubHandle, external: true },
-];
+const hasEmail = c.email.includes('@') && !c.email.startsWith('[TODO');
 ---
 
-<Section id={t.nav[4]!.id} kicker={c.kicker} title={c.title} intro={c.text}>
-  <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface" data-reveal>
+<Section id={t.nav[4]!.id} title={c.title} intro={c.text}>
+  <p class="display text-3xl break-words sm:text-5xl">
     {
-      rows.map((row) => (
-        <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <span class="font-mono text-xs tracking-wider text-muted uppercase">{row.label}</span>
-          {row.href ? (
-            <a
-              href={row.href}
-              class="link text-base break-all"
-              {...(row.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              {row.text}
-              {row.external && <span aria-hidden="true"> ↗</span>}
-              {row.external && <span class="sr-only">{t.a11y.newTab}</span>}
-            </a>
-          ) : (
-            <span class="text-base">
-              <Text value={row.text} />
-            </span>
-          )}
-        </li>
-      ))
+      hasEmail ? (
+        <a href={`mailto:${c.email}`} class="text-fg-strong underline decoration-line-strong decoration-1 underline-offset-[0.18em] transition-colors hover:text-accent hover:decoration-current">
+          {c.email}
+        </a>
+      ) : (
+        <Text value={c.email} />
+      )
     }
+  </p>
+  <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[0.9375rem]">
+    {
+      isUrl(c.linkedin) && (
+        <li>
+          <span class="text-muted">{c.linkedinLabel}</span>{' '}
+          <a href={c.linkedin} target="_blank" rel="noopener noreferrer" class="link">
+            {c.linkedinHandle}<span class="sr-only"> {t.a11y.newTab}</span>
+          </a>
+        </li>
+      )
+    }
+    <li>
+      <span class="text-muted">{c.githubLabel}</span>{' '}
+      {
+        isUrl(c.github) ? (
+          <a href={c.github} target="_blank" rel="noopener noreferrer" class="link">
+            {c.githubHandle}<span class="sr-only"> {t.a11y.newTab}</span>
+          </a>
+        ) : (
+          <Text value={c.githubHandle} />
+        )
+      }
+    </li>
   </ul>
 </Section>

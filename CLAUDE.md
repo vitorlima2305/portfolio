@@ -14,7 +14,8 @@ Gerar entrevistas para Especialista em Dados, Analista de BI/Dados Sênior e Coo
 - Astro 7 (saída estática) + Tailwind CSS v4 (`@tailwindcss/vite`) + TypeScript strict
 - Content Collections (Markdown com frontmatter validado por Zod 4, via `astro/zod`)
 - i18n nativo do Astro: PT-BR padrão em `/`, EN em `/en/`
-- Fontes self-hosted: Inter Variable e JetBrains Mono Variable (`@fontsource-variable/*`)
+- Fontes self-hosted: Newsreader Variable (títulos) e Inter Variable (texto e números) (`@fontsource-variable/*`).
+  JetBrains Mono fica só no currículo PDF.
 - `@astrojs/sitemap`, `@vercel/analytics` (só no build da Vercel), `sharp` para a imagem OG
 - Deploy previsto: Vercel. O adapter `@astrojs/vercel` entra quando o chat do agente precisar de função serverless.
 
@@ -42,9 +43,10 @@ src/
   lib/projects.ts             getProjects(lang), slugOf(entry)
   layouts/BaseLayout.astro    <head>, SEO, header, footer, analytics
   layouts/CaseLayout.astro    template fixo de case
-  components/home/            seções da home (Hero, ProjectCard, HowIWork, Experience, Stack, Contact, AskPortfolio)
+  components/home/            seções da home (Hero, RevenueChart, Projects, HowIWork, Experience, Stack, Contact, AskPortfolio)
   components/case/            ArchitectureFlow, MediaGallery, CaseSection
-  components/ui/              Section, StatusBadge, MetricTile, Tag, Text (destaca [TODO])
+  components/ui/              Section, StatusBadge, Text (destaca [TODO])
+  data/olist-monthly.json     receita mensal real da Olist usada no gráfico do hero e na imagem OG
   components/layout/          Header, Footer, LanguageSwitcher, Seo
   pages/                      index, en/index, projetos/[slug], en/projects/[slug], 404, robots.txt
   styles/global.css           tokens de cor/fonte (@theme) e estilos base
@@ -86,12 +88,20 @@ Edite `src/i18n/pt.json` e `src/i18n/en.json`. O EN precisa ter **as mesmas chav
    Nada de "apaixonado por dados" e frases de enchimento.
 
 ## Design
-- Tema escuro: fundo `#0a1120`, texto `#c3cfe0`, **um** destaque teal `#3dd6c6` usado com parcimônia.
+Direção: **relatório de dados editorial** (redesign de dez/2026, com a skill ui-ux-pro-max).
+- Tema escuro: fundo `#0b111c`, texto `#c9d2df`, títulos `#eef2f7`, **um** destaque teal `#45d1c1` usado só
+  para dado (barra de pico, status "em andamento"), hover/foco de link e setas do diagrama.
   Âmbar (`--color-todo`) existe só para os placeholders `[TODO]`.
-- Inter (texto) + JetBrains Mono (rótulos, tags, números).
-- Animação: `data-reveal` em um elemento faz fade/slide ao entrar na tela. Respeita `prefers-reduced-motion`
-  e não esconde nada sem JS. Não use no hero (atrasaria o LCP).
-- Proibido: gradientes roxos, blobs, glassmorphism exagerado, emojis como ícone, cara de template.
+- Tipografia: Newsreader (serifa) nos títulos e números grandes (`.display`), Inter no texto. Números com
+  algarismos tabulares (`.num`). Rótulos pequenos em caixa normal (`.eyebrow`), sem mono e sem caixa alta.
+- Estrutura: hierarquia por tipografia e **linhas finas** (`border-line`), não por caixas. Seções em grade
+  assimétrica (título à esquerda, conteúdo à direita) via `components/ui/Section.astro`.
+- Evidência real no topo: o gráfico do hero usa a receita mensal calculada dos CSVs da Olist (mesma regra do
+  dashboard). Se mudar a regra, recalcule `src/data/olist-monthly.json` e rode `npm run og`.
+- Sem animação de entrada; só transições curtas de hover/foco.
+- Proibido (cara de site de IA): cards com borda arredondada para tudo, pílulas/tags, fonte mono em rótulos,
+  seções numeradas "01.", grade/brilho de fundo, gradientes, glassmorphism, blobs, emojis como ícone,
+  fade-in em tudo, grade de 3 cards iguais.
 
 ## Padrão de qualidade
 - Mobile-first, conferir em 375, 768 e 1440 px, sem scroll horizontal.

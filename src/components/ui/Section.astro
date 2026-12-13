@@ -1,25 +1,27 @@
 ---
+/**
+ * Seção no formato de relatório: linha fina no topo, título em serifa na coluna
+ * da esquerda e conteúdo na coluna larga da direita (empilha no mobile).
+ */
 interface Props {
   id: string;
-  kicker?: string;
   title: string;
   intro?: string;
   class?: string;
 }
 
-const { id, kicker, title, intro, class: className } = Astro.props;
+const { id, title, intro, class: className } = Astro.props;
 const headingId = `${id}-titulo`;
 ---
 
-<section id={id} aria-labelledby={headingId} class:list={['py-16 sm:py-24', className]}>
-  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-    <header class="mb-10 max-w-2xl" data-reveal>
-      <h2 id={headingId} class="flex items-center gap-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-        {kicker && <span class="font-mono text-base font-normal text-accent">{kicker}.</span>}
-        {title}
-      </h2>
-      {intro && <p class="mt-3 text-muted">{intro}</p>}
+<section id={id} aria-labelledby={headingId} class:list={['wrap mt-24 sm:mt-32', className]}>
+  <div class="grid gap-8 border-t border-line pt-8 lg:grid-cols-12 lg:gap-12">
+    <header class="lg:col-span-4">
+      <h2 id={headingId} class="display text-3xl sm:text-[2.5rem]">{title}</h2>
+      {intro && <p class="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-muted">{intro}</p>}
     </header>
-    <slot />
+    <div class="lg:col-span-8">
+      <slot />
+    </div>
   </div>
 </section>

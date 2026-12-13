@@ -1,0 +1,104 @@
+---
+/**
+ * Projetos na home. O que já tem telas reais (results.media) vira destaque com imagem;
+ * os demais entram numa lista enxuta com status e previsão.
+ */
+import { Picture } from 'astro:assets';
+import { isUrl, projectPath, useTranslations, type Lang } from '../../i18n';
+import { slugOf, type Project } from '../../lib/projects';
+import Section from '../ui/Section.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
+import Text from '../ui/Text.astro';
+
+interface Props {
+  lang: Lang;
+  projects: Project[];
+}
+
+const { lang, projects } = Astro.props;
+const t = useTranslations(lang);
+const p = t.projects;
+
+const featured = projects.filter((x) => (x.data.results?.media.length ?? 0) > 0);
+const rest = projects.filter((x) => !featured.includes(x));
+---
+
+<Section id={t.nav[0]!.id} title={p.title} intro={p.intro}>
+  {
+    featured.map((project) => {
+      const d = project.data;
+      const href = projectPath(lang, slugOf(project));
+      const cover = d.results!.media[0]!;
+      return (
+        <article aria-labelledby={`p-${slugOf(project)}`}>
+          <a href={href} class="group block border border-line transition-colors hover:border-line-strong" tabindex="-1" aria-hidden="true">
+            <Picture
+              src={cover.src}
+              alt=""
+              formats={['avif', 'webp']}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 1024px) 760px, 100vw"
+              class="h-auto w-full"
+              loading="lazy"
+            />
+          </a>
+          <div class="mt-6 grid gap-6 sm:grid-cols-[1fr_auto]">
+            <div>
+              <StatusBadge status={d.status} lang={lang} />
+              <h3 id={`p-${slugOf(project)}`} class="display mt-3 text-3xl sm:text-4xl">
+                <a href={href} class="transition-colors hover:text-accent">{d.title}</a>
+              </h3>
+              <p class="mt-3 max-w-2xl text-fg">{d.summary}</p>
+              <p class="mt-4 max-w-2xl text-[0.9375rem] text-fg">
+                <span class="font-medium text-fg-strong">{p.keyResult}:</span> <Text value={d.tldr.result} />
+              </p>
+              <p class="mt-4 text-sm text-muted">{d.stack.join(' · ')}</p>
+            </div>
+            <div class="flex items-start gap-6 text-[0.9375rem] sm:flex-col sm:items-end sm:gap-2">
+              <a href={href} class="link whitespace-nowrap">{p.readCase}</a>
+              {isUrl(d.links.github) && (
+                <a href={d.links.github} target="_blank" rel="noopener noreferrer" class="link">
+                  {p.github}<span class="sr-only"> {t.a11y.newTab}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
+
+  {
+    rest.length > 0 && (
+      <div class="mt-16">
+        <h3 class="eyebrow">{p.nextLabel}</h3>
+        <ul class="mt-3 border-b border-line">
+          {rest.map((project) => {
+            const d = project.data;
+            const href = projectPath(lang, slugOf(project));
+            return (
+              <li class="grid gap-3 border-t border-line py-6 sm:grid-cols-[1fr_12rem] sm:gap-8">
+                <div>
+                  <h4 class="display text-2xl">
+                    <a href={href} class="transition-colors hover:text-accent">{d.title}</a>
+                  </h4>
+                  <p class="mt-2 max-w-xl text-[0.9375rem] text-fg">{d.summary}</p>
+                  <p class="mt-3 text-sm text-muted">{d.stack.join(' · ')}</p>
+                </div>
+                <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 sm:flex-col sm:items-end sm:text-right">
+                  <StatusBadge status={d.status} lang={lang} />
+                  {d.eta && (
+                    <p class="text-sm text-muted">
+                      {p.eta}: <Text value={d.eta} />
+                    </p>
+                  )}
+                  <a href={href} class="link text-[0.9375rem] sm:mt-2">{p.readCase}</a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
+</Section>

@@ -1,17 +1,13 @@
 ---
 interface Props {
   id: string;
-  n: number;
   title: string;
 }
 
-const { id, n, title } = Astro.props;
+const { id, title } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-titulo`} class="scroll-mt-24 border-t border-line pt-10" data-reveal>
-  <h2 id={`${id}-titulo`} class="mb-6 flex items-baseline gap-3 text-xl font-semibold sm:text-2xl">
-    <span class="font-mono text-sm font-normal text-accent">{String(n).padStart(2, '0')}</span>
-    {title}
-  </h2>
+<section id={id} aria-labelledby={`${id}-titulo`} class="scroll-mt-24 border-t border-line pt-6">
+  <h2 id={`${id}-titulo`} class="display mb-6 text-2xl sm:text-[1.875rem]">{title}</h2>
   <slot />
 </section>

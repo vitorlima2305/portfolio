@@ -10,42 +10,97 @@
     "skip": "Pular para o conteúdo",
     "primaryNav": "Navegação principal",
     "openMenu": "Abrir menu",
-    "menu": "Menu",
     "langNav": "Idioma",
     "switchTo": "Ver em português",
     "newTab": "(abre em nova aba)"
   },
   "nav": [
-    { "id": "projetos", "label": "Projetos" },
-    { "id": "como-trabalho", "label": "Como trabalho" },
-    { "id": "experiencia", "label": "Experiência" },
-    { "id": "stack", "label": "Stack" },
-    { "id": "contato", "label": "Contato" }
+    {
+      "id": "projetos",
+      "label": "Projetos"
+    },
+    {
+      "id": "como-trabalho",
+      "label": "Como trabalho"
+    },
+    {
+      "id": "experiencia",
+      "label": "Experiência"
+    },
+    {
+      "id": "stack",
+      "label": "Stack"
+    },
+    {
+      "id": "contato",
+      "label": "Contato"
+    }
   ],
   "hero": {
     "name": "Vitor Lima",
     "title": "Especialista em Dados & BI · IA aplicada",
-    "pitch": "Levo o dado da origem até a decisão: pipeline em Python e SQL, modelo e dashboard em Power BI, e agentes de IA que consultam o banco por você.",
+    "place": "Rio de Janeiro",
+    "headline": "Levo o dado da origem até a decisão.",
+    "pitch": "Construo pipelines em Python e SQL, modelos e dashboards em Power BI e agentes de IA que consultam o banco por você. Hoje, Especialista em Dados & BI na V.tal.",
     "ctaProjects": "Ver projetos",
-    "ctaCv": "Baixar currículo (PDF)",
+    "ctaCv": "Currículo (PDF)",
     "ctaLinkedin": "LinkedIn",
     "metricsLabel": "Em números",
     "metrics": [
-      { "value": "11+", "label": "anos de carreira, entre área comercial e dados" },
-      { "value": "~99 mil", "label": "pedidos modelados no case Olist" },
-      { "value": "125", "label": "medidas DAX documentadas no dashboard" },
-      { "value": "15h+", "label": "por semana economizadas automatizando relatórios" }
-    ]
+      {
+        "value": "11+",
+        "label": "anos de carreira, entre área comercial e dados"
+      },
+      {
+        "value": "~99 mil",
+        "label": "pedidos modelados no case Olist"
+      },
+      {
+        "value": "125",
+        "label": "medidas DAX documentadas no dashboard"
+      },
+      {
+        "value": "15h+",
+        "label": "por semana economizadas automatizando relatórios"
+      }
+    ],
+    "chart": {
+      "title": "Receita mensal do marketplace Olist",
+      "unit": "R$ milhões, jan/2017 a ago/2018",
+      "peak": "Black Friday",
+      "caption": "Dados públicos da Olist, modelados no case do dashboard.",
+      "link": "Ver o case",
+      "srSummary": "Gráfico de barras com a receita mensal de janeiro de 2017 a agosto de 2018. A receita sobe de R$ 0,12 milhão em jan/2017 para cerca de R$ 1 milhão por mês em 2018, com pico de R$ 1,0 milhão em novembro de 2017, mês da Black Friday.",
+      "monthNames": [
+        "jan",
+        "fev",
+        "mar",
+        "abr",
+        "mai",
+        "jun",
+        "jul",
+        "ago",
+        "set",
+        "out",
+        "nov",
+        "dez"
+      ],
+      "tableMonth": "Mês",
+      "tableRevenue": "Receita (R$)"
+    }
   },
   "projects": {
-    "kicker": "01",
-    "title": "Projetos em destaque",
+    "title": "Projetos",
     "intro": "Um dataset público, três camadas: BI, engenharia de dados e IA. Cada case abre com o resultado e depois mostra as decisões.",
     "readCase": "Ler o case",
     "github": "GitHub",
     "demo": "Demo",
     "stackLabel": "Stack",
-    "linkTodo": "link em breve"
+    "linkTodo": "link em breve",
+    "featuredLabel": "Em destaque",
+    "nextLabel": "Em construção",
+    "eta": "Previsão",
+    "keyResult": "Resultado"
   },
   "status": {
     "concluido": "Concluído",
@@ -53,7 +108,6 @@
     "em-desenvolvimento": "Em desenvolvimento"
   },
   "howIWork": {
-    "kicker": "02",
     "title": "Como eu trabalho",
     "intro": "Os três projetos contam uma história só: do CSV bruto a um agente que responde perguntas sobre o negócio.",
     "seeProject": "Ver projeto",
@@ -81,7 +135,6 @@
     ]
   },
   "experience": {
-    "kicker": "03",
     "title": "Experiência",
     "workLabel": "Trabalho",
     "educationLabel": "Formação",
@@ -110,24 +163,66 @@
       }
     ],
     "education": [
-      { "title": "Especialização em Gestão de Processos", "org": "FGV", "period": "jan/2019 – out/2019" },
-      { "title": "Bacharelado em Administração", "org": "UERJ", "period": "fev/2011 – jul/2015" },
-      { "title": "Inglês avançado", "org": "", "period": "" }
+      {
+        "title": "Especialização em Gestão de Processos",
+        "org": "FGV",
+        "period": "jan/2019 – out/2019"
+      },
+      {
+        "title": "Bacharelado em Administração",
+        "org": "UERJ",
+        "period": "fev/2011 – jul/2015"
+      },
+      {
+        "title": "Inglês avançado",
+        "org": "",
+        "period": ""
+      }
     ]
   },
   "stack": {
-    "kicker": "04",
     "title": "Stack",
     "intro": "O que uso no dia a dia, por camada.",
     "groups": [
-      { "title": "Dados & Engenharia", "items": ["SQL", "Python", "Apache Spark", "dbt", "Airflow"] },
-      { "title": "BI & Visualização", "items": ["Power BI", "DAX", "Power Query (M)", "PBIP · TMDL · PBIR"] },
-      { "title": "IA & LLMs", "items": ["LLMs", "Agentes", "RAG", "LangChain", "LangGraph"] },
-      { "title": "Cloud", "items": ["GCP", "BigQuery"] }
+      {
+        "title": "Dados & Engenharia",
+        "items": [
+          "SQL",
+          "Python",
+          "Apache Spark",
+          "dbt",
+          "Airflow"
+        ]
+      },
+      {
+        "title": "BI & Visualização",
+        "items": [
+          "Power BI",
+          "DAX",
+          "Power Query (M)",
+          "PBIP · TMDL · PBIR"
+        ]
+      },
+      {
+        "title": "IA & LLMs",
+        "items": [
+          "LLMs",
+          "Agentes",
+          "RAG",
+          "LangChain",
+          "LangGraph"
+        ]
+      },
+      {
+        "title": "Cloud",
+        "items": [
+          "GCP",
+          "BigQuery"
+        ]
+      }
     ]
   },
   "contact": {
-    "kicker": "05",
     "title": "Contato",
     "text": "Procuro vagas de Especialista em Dados, Analista de BI/Dados Sênior ou Coordenador de BI. E-mail e LinkedIn são o caminho mais rápido.",
     "emailLabel": "E-mail",
@@ -181,7 +276,8 @@
     "github": "Repositório no GitHub",
     "demo": "Demo",
     "video": "Vídeo",
-    "other": "Outros projetos"
+    "other": "Outros projetos",
+    "onThisPage": "Nesta página"
   },
   "footer": {
     "built": "Feito com Astro e Tailwind CSS.",
