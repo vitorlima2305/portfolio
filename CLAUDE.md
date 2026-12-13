@@ -103,17 +103,17 @@ Edite `src/i18n/pt.json` e `src/i18n/en.json`. O EN precisa ter **as mesmas chav
 ## Convenções
 - Commits pequenos, em português, no formato `tipo: descrição` (`feat`, `fix`, `docs`, `chore`, `content`).
 - **Nada de deploy nem repositório remoto sem perguntar ao Vitor.**
-- `site` em `astro.config.mjs` ainda é provisório (`[TODO: domínio definitivo]`).
 - Windows/PowerShell 5.1: **não** edite arquivos com `Get-Content`/`Set-Content`, que leem como ANSI e corrompem
   acentos e símbolos (·, →). Use o editor ou as ferramentas de edição do Claude Code. Mensagens de commit com
   aspas duplas quebram no PowerShell 5.1, então use `git commit -F arquivo.txt`.
-- O git deste repositório usa um e-mail provisório (`todo-trocar-email@example.invalid`). Troque antes do primeiro push.
+- Commits com o e-mail vitorhsl.ai@gmail.com (já configurado no repositório).
 
 ## Deploy
 - Repositório: https://github.com/vitorlima2305/portfolio (público, branch `main`).
 - Hospedagem: projeto `vitorlima` na Vercel (time `vitorhsl_ai`, plano Hobby), conectado ao repositório.
   Cada `git push` na `main` publica sozinho. Preset Astro, build `npm run build`, saída `dist`.
-- Endereço: https://vitorlima.vercel.app (o mesmo valor está em `site` no `astro.config.mjs`).
+- Endereço: https://vitorlima-dados.vercel.app (o mesmo valor está em `site` no `astro.config.mjs`).
+  `vitorlima.vercel.app` pertence a outra conta; a Vercel também serve o site em `vitorlima-beige.vercel.app`.
 - Vercel Analytics: ativar no painel do projeto (aba Analytics). O código só carrega o script no build da Vercel.
 - Domínio próprio, se houver: adicionar em Settings → Domains na Vercel e atualizar `site` em `astro.config.mjs`.
 - Antes de publicar mudanças de texto: `npm run build` local sem erros.

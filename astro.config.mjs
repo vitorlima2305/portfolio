@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-// [TODO: domínio definitivo] Troque pela URL real (domínio próprio ou subdomínio da Vercel).
+// URL oficial do site (subdomínio grátis da Vercel). Se trocar por domínio próprio, mude aqui.
 // Ela é usada no canonical, no Open Graph, no hreflang, no sitemap e no robots.txt.
-const SITE_URL = 'https://vitorlima.vercel.app';
+const SITE_URL = 'https://vitorlima-dados.vercel.app';
 
 export default defineConfig({
   site: SITE_URL,
