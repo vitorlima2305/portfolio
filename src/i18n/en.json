@@ -214,42 +214,31 @@
   },
   "stack": {
     "title": "Stack",
-    "intro": "What I use day to day, by layer.",
     "groups": [
       {
-        "title": "Data & Engineering",
+        "title": "Used at work",
         "items": [
           "SQL",
           "Python",
           "Apache Spark",
-          "dbt",
-          "Airflow"
-        ]
-      },
-      {
-        "title": "BI & Visualization",
-        "items": [
           "Power BI",
           "DAX",
           "Power Query (M)",
-          "PBIP · TMDL · PBIR"
+          "GCP",
+          "BigQuery"
         ]
       },
       {
-        "title": "AI & LLMs",
+        "title": "Applying in portfolio projects",
         "items": [
+          "dbt",
+          "Airflow",
+          "PBIP · TMDL · PBIR",
           "LLMs",
           "Agents",
           "RAG",
           "LangChain",
           "LangGraph"
-        ]
-      },
-      {
-        "title": "Cloud",
-        "items": [
-          "GCP",
-          "BigQuery"
         ]
       }
     ]

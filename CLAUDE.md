@@ -91,6 +91,9 @@ Edite `src/i18n/pt.json` e `src/i18n/en.json`. O EN precisa ter **as mesmas chav
 5. Deixe explícito que o dataset é público (Olist, Kaggle, CC BY-NC-SA 4.0).
 6. Textos curtos, voz ativa, primeira pessoa. PT e EN escritos de verdade, não tradução literal.
    Nada de "apaixonado por dados" e frases de enchimento.
+7. **Stack honesta:** duas listas em `stack.groups` (PT e EN). Em "Uso no trabalho" só entra o que o Vitor
+   confirmou usar no emprego (SQL, Python, Apache Spark, Power BI, DAX, Power Query, GCP, BigQuery). O resto fica
+   em "Aplicando nos projetos do portfólio". Não mova item entre as listas sem perguntar.
 
 ## Design
 Direção: **relatório de dados editorial** (redesign de dez/2026, com a skill ui-ux-pro-max).
