@@ -16,16 +16,16 @@ const projectsId = t.nav[0]!.id;
 <section aria-labelledby="hero-titulo" class="wrap pt-8 sm:pt-20 lg:pt-24">
   <!-- No celular os números vêm antes do gráfico; no desktop, o gráfico fica ao lado do texto -->
   <div class="grid lg:grid-cols-12 lg:gap-x-12">
-    <div class="lg:col-span-7">
-      <p class="eyebrow">
+    <div class="enter lg:col-span-7">
+      <p class="eyebrow" style="--e: 0">
         <span class="text-fg-strong">{t.hero.name}</span> · {t.hero.title} · {t.hero.place}
       </p>
-      <h1 id="hero-titulo" class="display mt-4 text-[2.6rem] sm:mt-6 sm:text-6xl lg:text-[4.25rem]">
+      <h1 id="hero-titulo" class="display mt-4 text-[2.6rem] sm:mt-6 sm:text-6xl lg:text-[4.25rem]" style="--e: 1; --rise: 28px">
         {t.hero.headline}
       </h1>
-      <p class="mt-4 max-w-xl text-lg leading-relaxed text-fg sm:mt-6">{t.hero.pitch}</p>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-fg sm:mt-6" style="--e: 2">{t.hero.pitch}</p>
 
-      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 sm:mt-9 sm:gap-x-7">
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 sm:mt-9 sm:gap-x-7" style="--e: 3">
         <a
           href={`#${projectsId}`}
           class="inline-flex min-h-11 items-center bg-fg-strong px-5 text-[0.9375rem] font-medium text-bg transition-colors hover:bg-accent"
@@ -76,7 +76,10 @@ const projectsId = t.nav[0]!.id;
   // Os números do hero contam até o valor final, junto com as barras do gráfico.
   // Sem JS ou com "reduzir movimento", o valor final já está no HTML.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
+  // Só em tela larga com mouse: cada troca de texto recalcula o layout, o que pesa em celular
+  // (medido no Lighthouse: ~2 s de layout na CPU simulada). No celular o valor final já está no HTML.
+  const wide = window.matchMedia('(min-width: 64rem) and (pointer: fine)').matches;
+  if (!reduce && wide) {
     const ease = (t: number) => 1 - Math.pow(1 - t, 4);
     document.querySelectorAll<HTMLElement>('[data-count]').forEach((el, i) => {
       const final = el.textContent?.trim() ?? '';

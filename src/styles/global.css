@@ -10,15 +10,18 @@
   Contraste conferido (WCAG AA) sobre --color-bg.
 */
 :root {
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Uma curva para a página toda (expo-out), sem quique */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-fast: 160ms;
   --dur-ui: 240ms;
   --dur-intro: 900ms;
+  /* Profundidade: luz de cima (fio claro no topo) e sombra macia embaixo. Sem brilho colorido. */
+  --shadow-raise: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 1px 2px rgb(0 0 0 / 0.35),
+    0 22px 44px -22px rgb(0 0 0 / 0.8);
   --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -20px rgb(0 0 0 / 0.7),
     0 8px 16px -8px rgb(0 0 0 / 0.5);
-  --shadow-panel-hover: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 36px 64px -24px rgb(0 0 0 / 0.8),
-    0 0 0 1px rgb(69 209 193 / 0.35);
+  --shadow-shot: 0 2px 6px rgb(0 0 0 / 0.25), 0 18px 36px -16px rgb(0 0 0 / 0.55);
 }
 @theme {
   --color-bg: #0b111c;
@@ -29,6 +32,8 @@
   --color-fg-strong: #eef2f7;
   --color-muted: #8c99ad;
   --color-accent: #45d1c1;
+  /* Cor de sinal (quente): o lado ruim do dado, ex. pedido atrasado. Par do teal. */
+  --color-signal: #f2925f;
   --color-todo: #e8b86a;
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -161,10 +166,6 @@
       animation: fade-up 420ms var(--ease-out) both;
       animation-delay: 900ms;
     }
-    .peak-glow::after {
-      animation: glow-in 700ms var(--ease-out) both;
-      animation-delay: 760ms;
-    }
   }
   @keyframes bar-grow {
     from {
@@ -177,96 +178,178 @@
       transform: translateY(6px);
     }
   }
-  @keyframes glow-in {
-    from {
-      opacity: 0;
-    }
-  }
-  /* Brilho do pico: uma sombra teal, só nessa barra (em ::after para animar à parte) */
-  .peak-glow {
-    position: relative;
-  }
-  .peak-glow::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    box-shadow:
-      0 0 24px 2px rgb(69 209 193 / 0.45),
-      0 0 64px 8px rgb(69 209 193 / 0.18);
-  }
-
   /* Painel com profundidade para prints reais */
   .panel {
     box-shadow: var(--shadow-panel);
     transition:
-      transform var(--dur-ui) var(--ease-out),
-      box-shadow var(--dur-ui) var(--ease-out);
+      border-color var(--dur-ui) ease;
   }
   .panel img {
     transition: transform 600ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .group:hover .panel {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-panel-hover);
+      border-color: var(--color-accent);
     }
     .group:hover .panel img {
-      transform: scale(1.015);
+      transform: scale(1.02);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .panel,
     .panel img {
-      transition: box-shadow var(--dur-ui) ease;
+      transition: none;
     }
-    .group:hover .panel,
     .group:hover .panel img {
       transform: none;
     }
   }
 
-  /* Linha do tempo: o traço se desenha e cada etapa acende quando entra na tela.
-     Sem JS (ou com reduced-motion), tudo já aparece no estado final. */
-  .js-motion .tl-step .tl-line {
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 700ms var(--ease-out) 150ms;
+  /* ---------- Seção em papel (muda o ritmo no meio da página) ----------
+     Redefine as cores dentro dela; todos os utilitários (text-fg, border-line...) seguem.
+     Contraste conferido (AA) sobre #f3efe7. */
+  .ground-paper {
+    --color-bg: #f3efe7;
+    --color-raise: #fbf9f4;
+    --color-line: #ddd6c9;
+    --color-line-strong: #c9c0b1;
+    --color-fg: #2a3140;
+    --color-fg-strong: #121722;
+    --color-muted: #5b6474;
+    --color-accent: #0d7a6e;
+    --color-signal: #b54c21;
+    --shadow-panel: 0 1px 2px rgb(20 25 35 / 0.08), 0 24px 48px -24px rgb(20 25 35 / 0.35),
+      0 8px 16px -10px rgb(20 25 35 / 0.18);
+    color-scheme: light;
+    background: var(--color-bg);
+    color: var(--color-fg);
   }
-  .js-motion .tl-step .tl-node {
-    transform: scale(0.85);
-    opacity: 0.4;
-    transition:
-      transform 360ms var(--ease-out),
-      opacity 360ms var(--ease-out),
-      color 360ms ease,
-      border-color 360ms ease;
+
+  /* ---------- Entrada do hero (no carregamento) ----------
+     Os blocos sobem em ordem de leitura; o título sobe mais. Sem movimento: já aparece pronto. */
+  @media (prefers-reduced-motion: no-preference) {
+    .enter > * {
+      animation: rise var(--dur-intro) var(--ease-out) both;
+      animation-delay: calc(var(--e, 0) * 70ms);
+    }
   }
-  .js-motion .tl-step .tl-body {
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 420ms var(--ease-out) 80ms,
-      transform 420ms var(--ease-out) 80ms;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise, 20px));
+    }
   }
-  .js-motion .tl-step.is-in .tl-line {
-    transform: scaleY(1);
-  }
-  .js-motion .tl-step.is-in .tl-node {
-    transform: scale(1);
-    opacity: 1;
-  }
-  .js-motion .tl-step.is-in .tl-body {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .js-motion .tl-step .tl-line,
-    .js-motion .tl-step .tl-node,
-    .js-motion .tl-step .tl-body {
-      transform: none;
+
+  /* ---------- Revelação discreta ao rolar ----------
+     data-reveal="heading" nos títulos de seção, "up" em imagens, vazio no resto.
+     Só com JS (classe js-motion) e sem "reduzir movimento"; senão, tudo já está no lugar. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js-motion [data-reveal] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 800ms var(--ease-out),
+        transform 800ms var(--ease-out);
+      transition-delay: calc(var(--d, 0) * 80ms);
+    }
+    .js-motion [data-reveal="heading"],
+    .js-motion [data-reveal="up"] {
+      transform: translateY(14px);
+    }
+    .js-motion [data-reveal="up"] {
+      transition-duration: 600ms;
+    }
+    .js-motion [data-reveal].is-in {
       opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- Palco "Como eu trabalho" (o momento grande) ---------- */
+  .frame {
+    box-shadow: var(--shadow-raise);
+  }
+  .frame .shot {
+    box-shadow: var(--shadow-shot);
+  }
+  .code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  .story-num {
+    color: var(--color-muted);
+  }
+  .story-text {
+    color: var(--color-fg);
+  }
+  .story-stage-col {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .js-motion .story-inline {
+      display: none;
+    }
+    .js-motion .story-stage-col {
+      display: block;
+    }
+    .js-motion .story-step {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      padding-block: 2rem;
+    }
+    .js-motion .story-step .story-title,
+    .js-motion .story-step .story-text {
+      color: var(--color-muted);
+      transition: color 400ms ease;
+    }
+    .js-motion .story-step .story-num {
+      transition: color 400ms ease;
+    }
+    .story-stage {
+      position: sticky;
+      top: max(6rem, calc(50vh - 17rem));
+      height: 34rem;
+    }
+    .story-frame {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.985);
+      transition:
+        opacity 500ms var(--ease-out),
+        transform 700ms var(--ease-out),
+        visibility 0s linear 500ms;
+    }
+    [data-active="0"] [data-frame="0"],
+    [data-active="1"] [data-frame="1"],
+    [data-active="2"] [data-frame="2"],
+    [data-active="3"] [data-frame="3"] {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition:
+        opacity 500ms var(--ease-out),
+        transform 700ms var(--ease-out),
+        visibility 0s;
+    }
+    [data-active="0"] [data-step="0"] :is(.story-title, .story-text),
+    [data-active="1"] [data-step="1"] :is(.story-title, .story-text),
+    [data-active="2"] [data-step="2"] :is(.story-title, .story-text),
+    [data-active="3"] [data-step="3"] :is(.story-title, .story-text) {
+      color: var(--color-fg-strong);
+    }
+    [data-active="0"] [data-step="0"] .story-num,
+    [data-active="1"] [data-step="1"] .story-num,
+    [data-active="2"] [data-step="2"] .story-num,
+    [data-active="3"] [data-step="3"] .story-num {
+      color: var(--color-accent);
+    }
+  }
+  @media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
+    .story-frame,
+    [data-active] [data-frame] {
       transition: none;
+      transform: none;
     }
   }
 

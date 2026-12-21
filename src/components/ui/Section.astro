@@ -2,26 +2,35 @@
 /**
  * Seção no formato de relatório: linha fina no topo, título em serifa na coluna
  * da esquerda e conteúdo na coluna larga da direita (empilha no mobile).
+ * ground="paper": a seção ocupa a largura toda sobre papel claro (muda o ritmo da página).
  */
 interface Props {
   id: string;
   title: string;
   intro?: string;
   class?: string;
+  ground?: 'ink' | 'paper';
 }
 
-const { id, title, intro, class: className } = Astro.props;
+const { id, title, intro, class: className, ground = 'ink' } = Astro.props;
 const headingId = `${id}-titulo`;
+const paper = ground === 'paper';
 ---
 
-<section id={id} aria-labelledby={headingId} class:list={['wrap mt-24 sm:mt-32', className]}>
-  <div class="grid gap-8 border-t border-line pt-8 lg:grid-cols-12 lg:gap-12">
-    <header class="lg:col-span-4">
-      <h2 id={headingId} class="display text-3xl sm:text-[2.5rem]">{title}</h2>
-      {intro && <p class="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-muted">{intro}</p>}
-    </header>
-    <div class="lg:col-span-8">
-      <slot />
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={[paper ? 'ground-paper mt-24 py-16 sm:mt-32 sm:py-24' : 'mt-24 sm:mt-32', className]}
+>
+  <div class="wrap">
+    <div class:list={['grid gap-8 lg:grid-cols-12 lg:gap-12', !paper && 'border-t border-line pt-8']}>
+      <header class="lg:col-span-4">
+        <h2 id={headingId} class="display text-3xl sm:text-[2.5rem]" data-reveal="heading">{title}</h2>
+        {intro && <p class="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-muted">{intro}</p>}
+      </header>
+      <div class="lg:col-span-8">
+        <slot />
+      </div>
     </div>
   </div>
 </section>

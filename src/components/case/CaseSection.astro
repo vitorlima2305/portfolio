@@ -8,6 +8,6 @@ const { id, title } = Astro.props;
 ---
 
 <section id={id} aria-labelledby={`${id}-titulo`} class="scroll-mt-24 border-t border-line pt-6">
-  <h2 id={`${id}-titulo`} class="display mb-6 text-2xl sm:text-[1.875rem]">{title}</h2>
+  <h2 id={`${id}-titulo`} class="display mb-6 text-2xl sm:text-[1.875rem]" data-reveal="heading">{title}</h2>
   <slot />
 </section>

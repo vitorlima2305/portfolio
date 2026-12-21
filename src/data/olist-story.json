@@ -1,0 +1,28 @@
+{
+  "_fonte": "Calculado dos CSVs públicos da Olist (Kaggle, CC BY-NC-SA 4.0) em C:\\portifolio\\olist. Linhas contadas com leitor de CSV. Prazo: pedidos entregues, compra de jan/2017 a ago/2018, dias corridos entre compra e entrega, por UF do cliente. Bate com o dashboard (geral 12,5 dias; SP 8,7; RR 29,9).",
+  "files": [
+    { "name": "olist_orders_dataset.csv", "rows": 99441 },
+    { "name": "olist_order_items_dataset.csv", "rows": 112650 },
+    { "name": "olist_order_payments_dataset.csv", "rows": 103886 },
+    { "name": "olist_order_reviews_dataset.csv", "rows": 99224 },
+    { "name": "olist_customers_dataset.csv", "rows": 99441 },
+    { "name": "olist_products_dataset.csv", "rows": 32951 },
+    { "name": "olist_sellers_dataset.csv", "rows": 3095 },
+    { "name": "product_category_name_translation.csv", "rows": 71 }
+  ],
+  "sampleOrders": [
+    { "id": "e481f51cbd…", "status": "delivered", "purchase": "2017-10-02 10:56" },
+    { "id": "53cdb2fc8b…", "status": "delivered", "purchase": "2018-07-24 20:41" },
+    { "id": "47770eb910…", "status": "delivered", "purchase": "2018-08-08 08:38" },
+    { "id": "949d5b44db…", "status": "delivered", "purchase": "2017-11-18 19:28" }
+  ],
+  "deliveryByState": {
+    "top": [
+      { "uf": "RR", "days": 29.9, "orders": 40 },
+      { "uf": "AP", "days": 27.2, "orders": 67 },
+      { "uf": "AM", "days": 26.4, "orders": 145 }
+    ],
+    "fastest": { "uf": "SP", "days": 8.7, "orders": 40399 },
+    "overall": { "days": 12.5, "orders": 96203 }
+  }
+}

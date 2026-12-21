@@ -23,7 +23,7 @@ const featured = projects.filter((x) => (x.data.results?.media.length ?? 0) > 0)
 const rest = projects.filter((x) => !featured.includes(x));
 ---
 
-<Section id={t.nav[0]!.id} title={p.title} intro={p.intro}>
+<Section id={t.nav[0]!.id} title={p.title} intro={p.intro} ground="paper">
   {
     featured.map((project) => {
       const d = project.data;
@@ -45,14 +45,23 @@ const rest = projects.filter((x) => !featured.includes(x));
                     <Text value={m.label} />
                   </dt>
                   <dd class="display num order-1 text-[2.5rem] text-fg-strong sm:text-5xl">
-                    <Text value={m.value} />
+                    {/* "antes → depois": o lado bom em teal, o ruim na cor de sinal (no prazo × atrasado) */}
+                    {m.value.includes('→') ? (
+                      <>
+                        <span class="text-accent">{m.value.split('→')[0]!.trim()}</span>
+                        <span class="text-muted"> → </span>
+                        <span class="text-signal">{m.value.split('→')[1]!.trim()}</span>
+                      </>
+                    ) : (
+                      <Text value={m.value} />
+                    )}
                   </dd>
                 </div>
               ))}
             </dl>
           )}
 
-          <a href={href} class="group mt-8 block" tabindex="-1" aria-hidden="true">
+          <a href={href} class="group mt-8 block" tabindex="-1" aria-hidden="true" data-reveal="up">
             <div class="panel overflow-hidden rounded-[3px] border border-line">
             <Picture
               src={cover.src}
@@ -94,11 +103,11 @@ const rest = projects.filter((x) => !featured.includes(x));
       <div class="mt-16">
         <h3 class="eyebrow">{p.nextLabel}</h3>
         <ul class="mt-3 border-b border-line">
-          {rest.map((project) => {
+          {rest.map((project, i) => {
             const d = project.data;
             const href = projectPath(lang, slugOf(project));
             return (
-              <li class="grid gap-3 border-t border-line py-6 sm:grid-cols-[1fr_12rem] sm:gap-8">
+              <li class="grid gap-3 border-t border-line py-6 sm:grid-cols-[1fr_12rem] sm:gap-8" data-reveal style={`--d: ${i}`}>
                 <div>
                   <h4 class="display text-2xl">
                     <a href={href} class="transition-colors hover:text-accent">{d.title}</a>

@@ -31,3 +31,5 @@ pnpm-debug.log*
 
 # MCP local (não publicar)
 .mcp.json
+# capturas da taste-skill (locais)
+.taste-skill/

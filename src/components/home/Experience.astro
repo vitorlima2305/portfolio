@@ -16,8 +16,8 @@ const e = t.experience;
   <h3 class="sr-only">{e.workLabel}</h3>
   <ol class="border-b border-line">
     {
-      e.items.map((item) => (
-        <li class="grid gap-2 border-t border-line py-7 sm:grid-cols-[10rem_1fr] sm:gap-8">
+      e.items.map((item, i) => (
+        <li class="grid gap-2 border-t border-line py-7 sm:grid-cols-[10rem_1fr] sm:gap-8" data-reveal style={`--d: ${i}`}>
           <p class="num text-sm text-muted sm:pt-1.5">
             <Text value={item.period} />
           </p>

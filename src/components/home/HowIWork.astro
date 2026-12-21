@@ -1,9 +1,16 @@
 ---
+/**
+ * "Como eu trabalho" é o momento grande da página: um palco fixo (desktop) que troca de quadro
+ * conforme cada etapa passa pelo meio da tela. Dado bruto → pipeline → dashboard → agente.
+ *
+ * - Desktop com JS: etapas à esquerda, palco fixo à direita (7 de 12 colunas).
+ * - Celular, sem JS ou impressão: cada etapa mostra o seu quadro logo abaixo do texto.
+ * - Movimento reduzido: o quadro troca sem animação.
+ */
 import { projectPath, useTranslations, type Lang } from '../../i18n';
 import { slugOf, type Project } from '../../lib/projects';
-import Section from '../ui/Section.astro';
 import StatusBadge from '../ui/StatusBadge.astro';
-import Icon, { type IconName } from '../ui/Icon.astro';
+import StoryFrame from './StoryFrame.astro';
 
 interface Props {
   lang: Lang;
@@ -12,75 +19,84 @@ interface Props {
 
 const { lang, projects } = Astro.props;
 const t = useTranslations(lang);
+const h = t.howIWork;
 const bySlug = new Map(projects.map((p) => [slugOf(p), p]));
-const steps = t.howIWork.steps;
-// Um ícone por etapa, na ordem da história: dado bruto → pipeline → dashboard → agente
-const icons: IconName[] = ['table', 'workflow', 'chart', 'bot'];
+const id = t.nav[1]!.id;
 ---
 
-<Section id={t.nav[1]!.id} title={t.howIWork.title} intro={t.howIWork.intro}>
-  <!-- Linha do tempo: a ordem das etapas é a própria história, do CSV ao agente.
-       O traço se desenha e cada etapa acende ao entrar na tela (CSS em global.css, classes tl-*). -->
-  <ol class="max-w-2xl" data-timeline>
-    {
-      steps.map((step, i) => {
-        const project = step.project ? bySlug.get(step.project) : undefined;
-        const active = project?.data.status === 'em-andamento' || project?.data.status === 'concluido';
-        return (
-          <li class="tl-step relative grid grid-cols-[2.75rem_1fr] gap-x-4 pb-10 last:pb-0 sm:gap-x-6">
-            {i < steps.length - 1 && (
-              <span class="tl-line absolute top-12 bottom-1 left-[1.375rem] w-px bg-line-strong" aria-hidden="true" />
-            )}
-            <span
-              class:list={[
-                'tl-node relative grid size-11 place-items-center rounded-full border bg-raise',
-                active ? 'border-accent/60 text-accent' : 'border-line-strong text-fg-strong',
-              ]}
-              aria-hidden="true"
-            >
-              <Icon name={icons[i] ?? 'database'} class="size-5" />
-            </span>
-            <div class="tl-body pt-1.5">
-              <div class="flex flex-col items-start gap-y-1 sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
-                <h3 class="display text-2xl text-fg-strong">
-                  <span class="sr-only">{i + 1}. </span>{step.title}
-                </h3>
-                {project && <StatusBadge status={project.data.status} lang={lang} />}
+<section id={id} aria-labelledby={`${id}-titulo`} class="wrap mt-24 sm:mt-32">
+  <div class="border-t border-line pt-8">
+    <header class="grid gap-4 lg:grid-cols-12 lg:gap-12">
+      <h2 id={`${id}-titulo`} class="display text-3xl sm:text-[2.5rem] lg:col-span-5" data-reveal="heading">{h.title}</h2>
+      <p class="max-w-xl text-[0.9375rem] leading-relaxed text-muted lg:col-span-7 lg:pt-3">{h.intro}</p>
+    </header>
+
+    <div class="story mt-10 lg:mt-4 lg:grid lg:grid-cols-12 lg:gap-12" data-story data-active="0">
+      <ol class="lg:col-span-5">
+        {
+          h.steps.map((step, i) => {
+            const project = step.project ? bySlug.get(step.project) : undefined;
+            return (
+              <li class="story-step border-t border-line py-8 first:border-t-0 lg:border-t-0" data-step={i}>
+                <div class="flex items-baseline gap-4">
+                  <span class="story-num num display text-2xl" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 class="story-title display text-2xl sm:text-[1.75rem]">
+                        <span class="sr-only">{i + 1}. </span>
+                        {step.title}
+                      </h3>
+                      {project && <StatusBadge status={project.data.status} lang={lang} />}
+                    </div>
+                    <p class="story-text mt-2 text-[0.9375rem] leading-relaxed">{step.text}</p>
+                    {project && (
+                      <p class="mt-3 text-sm">
+                        <a href={projectPath(lang, step.project)} class="link">
+                          {project.data.title}
+                        </a>
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <div class="story-inline mt-6">
+                  <StoryFrame index={i} lang={lang} />
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+
+      <div class="story-stage-col lg:col-span-7" aria-hidden="true">
+        <div class="story-stage">
+          {
+            h.steps.map((_, i) => (
+              <div class="story-frame" data-frame={i}>
+                <StoryFrame index={i} lang={lang} />
               </div>
-              <p class="mt-2 text-[0.9375rem] leading-relaxed text-fg">{step.text}</p>
-              {project && (
-                <p class="mt-3 text-sm">
-                  <a href={projectPath(lang, step.project)} class="link">
-                    {project.data.title}
-                  </a>
-                </p>
-              )}
-            </div>
-          </li>
-        );
-      })
-    }
-  </ol>
-</Section>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <script>
-  // Acende cada etapa quando ela entra na tela. A classe js-motion (BaseLayout) só existe com JS,
-  // então sem JS tudo aparece no estado final.
-  const steps = document.querySelectorAll<HTMLElement>('[data-timeline] .tl-step');
-  if ('IntersectionObserver' in window) {
+  // Troca o quadro do palco quando uma etapa cruza o meio da tela.
+  const story = document.querySelector<HTMLElement>('[data-story]');
+  const steps = story ? [...story.querySelectorAll<HTMLElement>('[data-step]')] : [];
+  if (story && steps.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
+          if (e.isIntersecting) story.dataset.active = (e.target as HTMLElement).dataset.step ?? '0';
         }
       },
-      { rootMargin: '0px 0px -15% 0px', threshold: 0.2 },
+      { rootMargin: '-45% 0px -45% 0px' },
     );
     steps.forEach((s) => io.observe(s));
-  } else {
-    steps.forEach((s) => s.classList.add('is-in'));
   }
 </script>

@@ -1,0 +1,139 @@
+---
+/**
+ * Um quadro do palco "Como eu trabalho". index 0..3 = dado bruto, pipeline, dashboard, agente.
+ * Todos os números vêm de src/data/olist-story.json (calculados dos CSVs públicos da Olist).
+ * Quadros de etapas ainda não construídas levam borda tracejada e o rótulo "Planejado".
+ */
+import { Picture } from 'astro:assets';
+import story from '../../data/olist-story.json';
+import dashboardImg from '../../assets/projects/olist-sales-dashboard/visao-executiva.png';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  index: number;
+  lang: Lang;
+  /** Imagem carregada já na entrada (só o quadro do palco que aparece primeiro). */
+  eager?: boolean;
+}
+
+const { index, lang } = Astro.props;
+const t = useTranslations(lang);
+const s = t.howIWork.stage;
+const fmt = (n: number) => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+const planned = index === 1 || index === 3;
+---
+
+<div
+  class:list={[
+    'frame relative overflow-hidden rounded-md border bg-raise p-5 sm:p-6',
+    planned ? 'border-dashed border-line-strong' : 'border-line',
+  ]}
+>
+  {
+    planned && (
+      <p class="mb-4 inline-flex items-center gap-2 text-xs text-muted">
+        <span class="size-[7px] rounded-full border border-dashed border-muted" aria-hidden="true" />
+        {s.planned}
+      </p>
+    )
+  }
+
+  {
+    index === 0 && (
+      <div>
+        <p class="text-sm font-medium text-fg-strong">{s.raw.title}</p>
+        <table class="mt-3 w-full text-[0.8125rem]">
+          <tbody>
+            {story.files.map((f) => (
+              <tr class="border-t border-line">
+                <td class="truncate py-1.5 pr-3 text-fg">{f.name}</td>
+                <td class="num py-1.5 text-right whitespace-nowrap text-muted">
+                  {fmt(f.rows)} {s.raw.rows}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="mt-5 text-xs text-muted">{s.raw.sample}</p>
+        <table class="code mt-2 w-full text-[0.75rem]">
+          <thead>
+            <tr class="text-muted">
+              <th scope="col" class="py-1 pr-3 text-left font-normal">{s.raw.colId}</th>
+              <th scope="col" class="py-1 pr-3 text-left font-normal">{s.raw.colStatus}</th>
+              <th scope="col" class="py-1 text-left font-normal">{s.raw.colDate}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {story.sampleOrders.map((o) => (
+              <tr class="text-fg">
+                <td class="py-0.5 pr-3">{o.id}</td>
+                <td class="py-0.5 pr-3">{o.status}</td>
+                <td class="num py-0.5 whitespace-nowrap">{o.purchase}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  {
+    index === 1 && (
+      <div>
+        <p class="text-sm font-medium text-fg-strong">{s.pipeline.title}</p>
+        <ol class="mt-4 space-y-3">
+          {s.pipeline.steps.map((step, i) => {
+            const [head, ...rest] = step.split(':');
+            return (
+              <li class="grid grid-cols-[1.75rem_1fr] gap-3 text-[0.875rem] leading-snug">
+                <span class="num grid size-7 place-items-center rounded-full border border-dashed border-line-strong text-xs text-muted" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <p class="pt-1">
+                  <span class="font-medium text-fg-strong">{head}</span>
+                  <span class="text-fg">:{rest.join(':')}</span>
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    )
+  }
+
+  {
+    index === 2 && (
+      <figure>
+        <figcaption class="mb-3 text-sm font-medium text-fg-strong">{s.dashboard.title}</figcaption>
+        <div class="shot overflow-hidden rounded-[3px]">
+          <Picture
+            src={dashboardImg}
+            alt={s.dashboard.alt}
+            formats={['avif', 'webp']}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 620px, 100vw"
+            class="h-auto w-full"
+            loading="lazy"
+          />
+        </div>
+      </figure>
+    )
+  }
+
+  {
+    index === 3 && (
+      <div class="space-y-4">
+        <p class="ml-auto w-fit max-w-[85%] rounded-md bg-line px-3.5 py-2 text-[0.9375rem] text-fg-strong">{s.agent.question}</p>
+        <div>
+          <p class="text-xs text-muted">{s.agent.sqlLabel}</p>
+          <pre class="code mt-1.5 overflow-x-auto rounded-[3px] border border-line bg-bg p-3 text-[0.75rem] leading-relaxed text-fg"><code>{s.agent.sql}</code></pre>
+        </div>
+        <p class="text-[0.9375rem] leading-relaxed text-fg-strong">
+          <span class="mr-1.5 inline-block size-2 rounded-full bg-signal align-middle" aria-hidden="true" />
+          {s.agent.answer}
+        </p>
+        <p class="text-xs text-muted">{s.agent.note}</p>
+      </div>
+    )
+  }
+</div>

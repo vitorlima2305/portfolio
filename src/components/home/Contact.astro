@@ -15,7 +15,7 @@ const hasEmail = c.email.includes('@') && !c.email.startsWith('[TODO');
 ---
 
 <Section id={t.nav[4]!.id} title={c.title} intro={c.text}>
-  <p class="display text-3xl break-words sm:text-5xl">
+  <p class="display text-3xl [overflow-wrap:anywhere] sm:text-5xl" data-reveal>
     {
       hasEmail ? (
         <a href={`mailto:${c.email}`} class="text-fg-strong underline decoration-line-strong decoration-1 underline-offset-[0.18em] transition-colors hover:text-accent hover:decoration-current">

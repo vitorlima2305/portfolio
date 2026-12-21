@@ -58,7 +58,7 @@ const gridLines = [0.5, 1.0];
           return (
             <div class="relative flex h-full flex-1 items-end">
               <div
-                class:list={['bar-grow w-full', isPeak ? 'peak-glow bg-accent' : 'bg-line-strong']}
+                class:list={['bar-grow w-full', isPeak ? 'bg-accent' : 'bg-line-strong']}
                 style={`height: ${(m.revenue * 100) / max}%; --i: ${i}`}
               />
               {isPeak && (

@@ -35,7 +35,13 @@ const enableAnalytics = import.meta.env.PROD && process.env.VERCEL === '1';
     <meta name="theme-color" content="#0b111c" />
     <meta name="generator" content={Astro.generator} />
     <!-- Liga as animações que dependem de JS (linha do tempo). Sem JS, tudo aparece no estado final. -->
-    <script is:inline>document.documentElement.classList.add('js-motion')</script>
+    <script is:inline>
+      document.documentElement.classList.add('js-motion');
+      // Salvaguarda: se o script de movimento não carregar, nada fica escondido.
+      setTimeout(function () {
+        if (!window.__motion) document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+      }, 2500);
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
@@ -61,6 +67,9 @@ const enableAnalytics = import.meta.env.PROD && process.env.VERCEL === '1';
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      import '../scripts/motion';
+    </script>
     {enableAnalytics && <Analytics />}
   </body>
 </html>

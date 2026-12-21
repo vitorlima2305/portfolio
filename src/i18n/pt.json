@@ -132,7 +132,39 @@
         "text": "A pergunta em linguagem natural vira SQL, roda no BigQuery e volta como resposta, com a consulta à vista.",
         "project": "olist-data-agent"
       }
-    ]
+    ],
+    "stage": {
+      "label": "Do CSV à resposta, um quadro por etapa",
+      "planned": "Planejado",
+      "raw": {
+        "title": "8 arquivos CSV, dados públicos",
+        "rows": "linhas",
+        "sample": "Amostra de olist_orders_dataset.csv",
+        "colId": "pedido",
+        "colStatus": "status",
+        "colDate": "compra"
+      },
+      "pipeline": {
+        "title": "Fluxo do pipeline",
+        "steps": [
+          "Ingestão: leitura dos 8 CSVs com validação de schema",
+          "Tratamento: tipagem, deduplicação, status e categorias padronizados",
+          "Carga: tabelas no BigQuery no formato do modelo estrela",
+          "Orquestração: execução agendada e alerta de falha"
+        ]
+      },
+      "dashboard": {
+        "title": "Visão Executiva, Power BI",
+        "alt": "Página Visão Executiva do dashboard comercial: indicadores do período, receita mensal, receita por região, top categorias e nota por faixa de entrega."
+      },
+      "agent": {
+        "question": "Qual estado tem o maior prazo médio de entrega?",
+        "sqlLabel": "SQL que o agente vai gerar",
+        "sql": "SELECT c.customer_state AS uf,\n  ROUND(AVG(TIMESTAMP_DIFF(o.order_delivered_customer_date,\n    o.order_purchase_timestamp, SECOND)) / 86400, 1) AS dias\nFROM olist.orders AS o\nJOIN olist.customers AS c USING (customer_id)\nWHERE o.order_status = 'delivered'\n  AND o.order_purchase_timestamp >= '2017-01-01'\n  AND o.order_purchase_timestamp <  '2018-09-01'\nGROUP BY uf\nORDER BY dias DESC\nLIMIT 1",
+        "answer": "Roraima (RR): 29,9 dias em média, contra 12,5 no Brasil e 8,7 em SP.",
+        "note": "Exemplo do fluxo planejado. A resposta foi calculada dos CSVs da Olist, com a mesma regra do dashboard."
+      }
+    }
   },
   "experience": {
     "title": "Experiência",

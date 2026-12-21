@@ -132,7 +132,39 @@
         "text": "A plain-language question becomes SQL, runs on BigQuery and comes back as an answer, with the query shown.",
         "project": "olist-data-agent"
       }
-    ]
+    ],
+    "stage": {
+      "label": "From CSV to answer, one frame per step",
+      "planned": "Planned",
+      "raw": {
+        "title": "8 CSV files, public data",
+        "rows": "rows",
+        "sample": "Sample of olist_orders_dataset.csv",
+        "colId": "order",
+        "colStatus": "status",
+        "colDate": "purchased"
+      },
+      "pipeline": {
+        "title": "Pipeline flow",
+        "steps": [
+          "Ingestion: read the 8 CSVs with schema validation",
+          "Cleaning: typing, deduplication, standardized statuses and categories",
+          "Load: BigQuery tables shaped like the star schema",
+          "Orchestration: scheduled runs and failure alerts"
+        ]
+      },
+      "dashboard": {
+        "title": "Executive Overview, Power BI",
+        "alt": "Executive Overview page of the sales dashboard (interface in Portuguese): period KPIs, monthly revenue, revenue by region, top categories and rating by delivery bucket."
+      },
+      "agent": {
+        "question": "Which state has the longest average delivery time?",
+        "sqlLabel": "SQL the agent will generate",
+        "sql": "SELECT c.customer_state AS uf,\n  ROUND(AVG(TIMESTAMP_DIFF(o.order_delivered_customer_date,\n    o.order_purchase_timestamp, SECOND)) / 86400, 1) AS dias\nFROM olist.orders AS o\nJOIN olist.customers AS c USING (customer_id)\nWHERE o.order_status = 'delivered'\n  AND o.order_purchase_timestamp >= '2017-01-01'\n  AND o.order_purchase_timestamp <  '2018-09-01'\nGROUP BY uf\nORDER BY dias DESC\nLIMIT 1",
+        "answer": "Roraima (RR): 29.9 days on average, versus 12.5 nationwide and 8.7 in São Paulo.",
+        "note": "Example of the planned flow. The answer was computed from the Olist CSVs, using the dashboard's rules."
+      }
+    }
   },
   "experience": {
     "title": "Experience",
