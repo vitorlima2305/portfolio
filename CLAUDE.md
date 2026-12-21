@@ -24,7 +24,7 @@ Gerar entrevistas para Especialista em Dados, Analista de BI/Dados Sênior e Coo
 |---|---|
 | `npm install` | Instala as dependências (primeira vez ou depois de um `git pull`) |
 | `npm run dev` | Servidor local em http://localhost:4321 com recarga automática |
-| `npm run build` | Gera o site final em `dist/`. Falha se algum case violar o schema |
+| `npm run build` | Gera o site final em `dist/`. Falha se algum case violar o schema ou se sobrar `[TODO` no HTML (`scripts/check-todo.mjs`) |
 | `npm run preview` | Serve o `dist/` localmente para conferir o build |
 | `npm run check` | Checagem de tipos do Astro/TypeScript |
 | `npm run og` | Regera `public/og/og-pt.png` e `og-en.png` (edite os textos em `scripts/build-og.mjs`) |
@@ -55,6 +55,7 @@ src/
 public/og/                    imagens Open Graph
 public/cv/                    currículos: vitor-lima-cv-pt.pdf e vitor-lima-cv-en.pdf
 scripts/build-og.mjs          gerador das imagens OG
+scripts/check-todo.mjs        roda no fim do build e falha se houver "[TODO" em dist/
 ```
 
 ## Conteúdo
@@ -75,12 +76,13 @@ Edite `src/i18n/pt.json` e `src/i18n/en.json`. O EN precisa ter **as mesmas chav
 - Prints do dashboard: exportados do Power BI Desktop (Arquivo → Exportar → Exportar em PDF) e convertidos em PNG
   com PyMuPDF (`pip install pymupdf`). Os atuais foram recortados abaixo do cabeçalho do relatório.
 - Prints: coloque o arquivo em `src/assets/projects/<slug>/` e liste em `results.media`
-  (`src: ../../../assets/projects/<slug>/arquivo.png`, `alt`, `caption`). Enquanto não houver, use `results.mediaTodo`.
-- Links (`links.github`, `demo`, `video`): URL completa (`https://...`). Texto `[TODO: ...]` aparece como placeholder.
+  (`src: ../../../assets/projects/<slug>/arquivo.png`, `alt`, `caption`).
+- Links (`links.github`, `demo`, `video`): URL completa (`https://...`) ou `""`. Vazio não aparece; sem nenhum link,
+  a seção "Links" some da página e do índice. Preencha nos dois idiomas quando o repositório existir.
 
 ## Regras de conteúdo (obrigatórias)
-1. **Não invente** números, resultados, clientes nem depoimentos. Onde faltar dado real, use `[TODO: ...]`
-   visível. O componente `Text` destaca esses trechos em âmbar. Para listar todos: busque `[TODO` em `src/`.
+1. **Não invente** números, resultados, clientes nem depoimentos. Onde faltar dado real, **omita o item** e
+   avise o Vitor. Nenhum `[TODO` pode ser publicado: o build falha. (No `npm run dev` ele aparece em âmbar.)
 2. **Nada da V.tal**: nenhum dado, tela, nome de sistema interno ou número. A experiência lá é descrita só por
    responsabilidades e tipo de solução.
 3. Projeto em desenvolvimento aparece como em desenvolvimento: arquitetura planejada, stack, status e previsão.

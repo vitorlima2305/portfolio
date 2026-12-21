@@ -42,12 +42,7 @@ export function cvPath(lang: Lang): string {
   return `/cv/vitor-lima-cv-${lang}.pdf`;
 }
 
-/** true quando o texto ainda é um placeholder do tipo "[TODO: ...]". */
-export function isTodo(value: string | undefined | null): boolean {
-  return typeof value === 'string' && value.trim().startsWith('[TODO');
-}
-
-/** true quando o valor é um link utilizável (não vazio e não TODO). */
+/** true quando o valor é um link utilizável (URL completa, não vazio). */
 export function isUrl(value: string | undefined | null): value is string {
   return typeof value === 'string' && /^(https?:|mailto:)/.test(value.trim());
 }

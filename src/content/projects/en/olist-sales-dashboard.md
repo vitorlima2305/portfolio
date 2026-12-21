@@ -84,22 +84,19 @@ results:
     - src: ../../../assets/projects/olist-sales-dashboard/clientes-e-regioes.png
       alt: "Customers & Regions page (interface in Portuguese): revenue by state, state-level indicators, payment mix, orders by weekday and by hour, and credit card installments."
       caption: Customers & Regions. Geography, payment and buying behavior.
-  mediaTodo:
-    - "[TODO: short video or GIF walking through the dashboard, 30–60 s]"
 
 learnings:
   - Settling the business rules before writing the first measure (what counts as a valid order, what revenue means, who a customer is) kept all 125 measures consistent with each other.
   - Documenting a measure pattern once (like the YoY one, reused in 23 measures) makes the model reviewable by someone else.
-  - "[TODO: review these lessons in your own words]"
 
 nextSteps:
   - Switch the source from CSV files to BigQuery once the pipeline is ready.
   - Record a short walkthrough video and add it to this case study.
-  - "[TODO: publish the repository on GitHub and add the link below]"
 
+# Full URL (https://...). An empty field doesn't show on the site.
 links:
-  github: "[TODO: dashboard repository link]"
-  video: "[TODO: video link]"
+  github: ""
+  video: ""
 ---
 
 The dashboard answers a sales leadership question: **how is Olist growing, where does revenue come from, and what threatens the customer experience**, by period, region, category and seller. It's designed for three audiences: sales leadership, category managers and seller management.

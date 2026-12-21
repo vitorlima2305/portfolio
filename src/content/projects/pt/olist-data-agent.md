@@ -59,8 +59,9 @@ nextSteps:
   - Montar um conjunto de perguntas de teste, com as respostas conferidas direto no BigQuery.
   - Escolher o modelo de linguagem e o teto de custo.
 
+# URL completa (https://...). Campo vazio não aparece no site.
 links:
-  github: "[TODO: link do repositório do agente]"
+  github: ""
 ---
 
 O agente fecha a história. Depois de o dado ser tratado (projeto 2) e modelado (projeto 1), qualquer pessoa pode fazer uma pergunta ao dado sem escrever SQL e ver a consulta que gerou a resposta.

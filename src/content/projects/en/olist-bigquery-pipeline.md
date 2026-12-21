@@ -56,8 +56,9 @@ nextSteps:
   - Pick the orchestration tool.
   - Publish the serving-table schema, which is the contract with the dashboard and the agent.
 
+# Full URL (https://...). An empty field doesn't show on the site.
 links:
-  github: "[TODO: pipeline repository link]"
+  github: ""
 ---
 
 The pipeline is the middle of the story. It frees the dashboard from local files and provides a single, versioned and tested source for both Power BI and the AI agent.

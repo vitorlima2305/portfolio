@@ -84,22 +84,19 @@ results:
     - src: ../../../assets/projects/olist-sales-dashboard/clientes-e-regioes.png
       alt: "Página Clientes e Regiões: receita por UF, indicadores por estado, mix de pagamento, pedidos por dia da semana e por hora e parcelamento no cartão de crédito."
       caption: Clientes e Regiões. Geografia, pagamento e comportamento de compra.
-  mediaTodo:
-    - "[TODO: vídeo curto ou GIF navegando pelo painel, 30–60 s]"
 
 learnings:
   - Fechar as regras de negócio antes da primeira medida (o que é pedido válido, o que é receita, quem é cliente) deixou as 125 medidas consistentes entre si.
   - Documentar um padrão de medida uma vez só (como o da variação anual, que se repete em 23 medidas) torna o modelo revisável por outra pessoa.
-  - "[TODO: revise os aprendizados com suas palavras]"
 
 nextSteps:
   - Trocar a origem dos CSVs pelo BigQuery quando o pipeline estiver pronto.
   - Gravar um vídeo curto navegando pelo painel e publicar neste case.
-  - "[TODO: publicar o repositório no GitHub e colocar o link abaixo]"
 
+# URL completa (https://...). Campo vazio não aparece no site.
 links:
-  github: "[TODO: link do repositório do dashboard]"
-  video: "[TODO: link do vídeo]"
+  github: ""
+  video: ""
 ---
 
 O painel responde a uma pergunta de diretoria comercial: **como a Olist cresce, de onde vem a receita e o que ameaça a experiência do cliente**, olhando por período, região, categoria e vendedor. Ele foi pensado para três públicos: diretoria comercial, category managers e gestão de sellers.

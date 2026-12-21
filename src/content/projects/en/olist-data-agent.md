@@ -59,8 +59,9 @@ nextSteps:
   - Build a set of test questions with answers checked directly in BigQuery.
   - Choose the language model and the cost cap.
 
+# Full URL (https://...). An empty field doesn't show on the site.
 links:
-  github: "[TODO: agent repository link]"
+  github: ""
 ---
 
 The agent closes the story. Once the data has been cleaned (project 2) and modeled (project 1), anyone can ask it a question without writing SQL and see the query behind the answer.

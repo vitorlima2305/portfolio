@@ -56,8 +56,9 @@ nextSteps:
   - Escolher a ferramenta de orquestração.
   - Publicar o schema das tabelas de consumo, que é o contrato com o dashboard e com o agente.
 
+# URL completa (https://...). Campo vazio não aparece no site.
 links:
-  github: "[TODO: link do repositório do pipeline]"
+  github: ""
 ---
 
 O pipeline é a peça do meio da história. Ele tira o dashboard da dependência de arquivos locais e entrega uma fonte única, versionada e testada, para o Power BI e para o agente de IA.

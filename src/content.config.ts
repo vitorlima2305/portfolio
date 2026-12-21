@@ -19,6 +19,12 @@ const metric = z.object({
   highlight: z.boolean().default(false),
 });
 
+/** Link de case. Vazio = não aparece no site. Preenchido = precisa ser URL completa. */
+const link = z
+  .string()
+  .nullish()
+  .refine((v) => !v || /^(https?:\/\/|mailto:)/.test(v), 'Use a URL completa (https://...) ou deixe o campo vazio.');
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: ({ image }) =>
@@ -86,8 +92,6 @@ const projects = defineCollection({
                 }),
               )
               .default([]),
-            /** Telas que ainda faltam. Viram molduras "[TODO]" visíveis. */
-            mediaTodo: z.array(z.string()).default([]),
           })
           .optional(),
 
@@ -97,13 +101,7 @@ const projects = defineCollection({
         learnings: z.array(z.string()).default([]),
         nextSteps: z.array(z.string()).default([]),
 
-        links: z
-          .object({
-            github: z.string().optional(),
-            demo: z.string().optional(),
-            video: z.string().optional(),
-          })
-          .default({}),
+        links: z.object({ github: link, demo: link, video: link }).default({}),
       })
       .superRefine((data, ctx) => {
         if (data.status === 'em-desenvolvimento') {
@@ -119,7 +117,7 @@ const projects = defineCollection({
             ctx.addIssue({
               code: 'custom',
               path: ['eta'],
-              message: 'Projeto "em-desenvolvimento" precisa de "eta" (previsão). Use "[TODO: ...]" se ainda não souber.',
+              message: 'Projeto "em-desenvolvimento" precisa de "eta" (previsão). Use "a definir" se ainda não souber.',
             });
           }
         }

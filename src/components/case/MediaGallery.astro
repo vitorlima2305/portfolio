@@ -1,17 +1,15 @@
 ---
 import { Picture, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import Text from '../ui/Text.astro';
 
 interface Props {
   media: { src: ImageMetadata; alt: string; caption?: string }[];
-  todo: string[];
   /** Texto do link que abre a imagem em tamanho cheio. */
   openLabel: string;
   newTabLabel: string;
 }
 
-const { media, todo, openLabel, newTabLabel } = Astro.props;
+const { media, openLabel, newTabLabel } = Astro.props;
 
 // Versão grande (WebP) para quem quiser ver o painel em detalhe.
 const full = await Promise.all(media.map((m) => getImage({ src: m.src, width: 2400, format: 'webp' })));
@@ -45,16 +43,5 @@ const full = await Promise.all(media.map((m) => getImage({ src: m.src, width: 24
         )}
       </figure>
     ))
-  }
-  {
-    todo.length > 0 && (
-      <ul class="space-y-3">
-        {todo.map((item) => (
-          <li class="border border-dashed border-line-strong px-4 py-6 text-center text-sm">
-            <Text value={item} />
-          </li>
-        ))}
-      </ul>
-    )
   }
 </div>

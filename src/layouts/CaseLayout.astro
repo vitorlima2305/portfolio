@@ -33,11 +33,12 @@ const inDev = d.status === 'em-desenvolvimento';
 const others = (await getProjects(lang)).filter((p) => p.id !== entry.id);
 const projectsAnchor = `${homePath(lang)}#${t.nav[0]!.id}`;
 
+// Só links que existem de verdade. Sem nenhum, a seção e o item do índice somem.
 const linkRows = [
   { label: c.github, value: d.links.github },
   { label: c.demo, value: d.links.demo },
   { label: c.video, value: d.links.video },
-].filter((l) => l.value);
+].filter((l): l is { label: string; value: string } => isUrl(l.value));
 
 // Índice da página: só as seções que existem neste case
 const toc = [
@@ -261,12 +262,11 @@ const rowLabel = 'text-sm text-muted sm:pt-0.5';
                     </ul>
                   </div>
                 )}
-                {(d.results.media.length > 0 || d.results.mediaTodo.length > 0) && (
+                {d.results.media.length > 0 && (
                   <div class="mt-12">
                     <h3 class="mb-4 font-medium text-fg-strong">{c.media}</h3>
                     <MediaGallery
                       media={d.results.media}
-                      todo={d.results.mediaTodo}
                       openLabel={c.openFull}
                       newTabLabel={t.a11y.newTab}
                     />
@@ -318,14 +318,10 @@ const rowLabel = 'text-sm text-muted sm:pt-0.5';
                   <div class={row}>
                     <dt class={rowLabel}>{l.label}</dt>
                     <dd>
-                      {isUrl(l.value) ? (
-                        <a href={l.value} target="_blank" rel="noopener noreferrer" class="link break-all">
-                          {l.value.replace(/^https?:\/\//, '')}
-                          <span class="sr-only"> {t.a11y.newTab}</span>
-                        </a>
-                      ) : (
-                        <Text value={l.value} />
-                      )}
+                      <a href={l.value} target="_blank" rel="noopener noreferrer" class="link break-all">
+                        {l.value.replace(/^https?:\/\//, '')}
+                        <span class="sr-only"> {t.a11y.newTab}</span>
+                      </a>
                     </dd>
                   </div>
                 ))}
