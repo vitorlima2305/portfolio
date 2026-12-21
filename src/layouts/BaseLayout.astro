@@ -37,6 +37,12 @@ const enableAnalytics = import.meta.env.PROD && process.env.VERCEL === '1';
     <!-- Liga as animações que dependem de JS (linha do tempo). Sem JS, tudo aparece no estado final. -->
     <script is:inline>
       document.documentElement.classList.add('js-motion');
+      // Links de âncora precisam das alturas reais: calcula todas as seções antes de rolar (ver .defer).
+      if (location.hash) document.documentElement.classList.add('all-visible');
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href*="#"]') : null;
+        if (a) document.documentElement.classList.add('all-visible');
+      }, true);
       // Salvaguarda: se o script de movimento não carregar, nada fica escondido.
       setTimeout(function () {
         if (!window.__motion) document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });

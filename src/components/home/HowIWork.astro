@@ -24,7 +24,7 @@ const bySlug = new Map(projects.map((p) => [slugOf(p), p]));
 const id = t.nav[1]!.id;
 ---
 
-<section id={id} aria-labelledby={`${id}-titulo`} class="wrap mt-24 sm:mt-32">
+<section id={id} aria-labelledby={`${id}-titulo`} class="defer wrap mt-24 sm:mt-32">
   <div class="border-t border-line pt-8">
     <header class="grid gap-4 lg:grid-cols-12 lg:gap-12">
       <h2 id={`${id}-titulo`} class="display text-3xl sm:text-[2.5rem] lg:col-span-5" data-reveal="heading">{h.title}</h2>

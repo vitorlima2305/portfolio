@@ -20,7 +20,7 @@ const paper = ground === 'paper';
 <section
   id={id}
   aria-labelledby={headingId}
-  class:list={[paper ? 'ground-paper mt-24 py-16 sm:mt-32 sm:py-24' : 'mt-24 sm:mt-32', className]}
+  class:list={['defer', paper ? 'ground-paper mt-24 py-16 sm:mt-32 sm:py-24' : 'mt-24 sm:mt-32', className]}
 >
   <div class="wrap">
     <div class:list={['grid gap-8 lg:grid-cols-12 lg:gap-12', !paper && 'border-t border-line pt-8']}>

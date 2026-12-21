@@ -353,6 +353,15 @@
     }
   }
 
+  /* Seções abaixo da primeira tela só são calculadas quando se aproximam dela.
+     Sem isso, o primeiro layout da home custava até 1,3 s na CPU simulada de celular.
+     A altura dessas seções é estimada, o que faz links de âncora errarem o alvo. Por isso o script
+     do BaseLayout põe .all-visible no <html> ao usar um link "#" ou abrir a página com "#". */
+  .js-motion:not(.all-visible) .defer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 900px;
+  }
+
   /* Lista com traço curto */
   .list-dash > li {
     position: relative;

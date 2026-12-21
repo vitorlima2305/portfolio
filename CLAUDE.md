@@ -43,10 +43,11 @@ src/
   lib/projects.ts             getProjects(lang), slugOf(entry)
   layouts/BaseLayout.astro    <head>, SEO, header, footer, analytics
   layouts/CaseLayout.astro    template fixo de case
-  components/home/            seções da home (Hero, RevenueChart, Projects, HowIWork, Experience, Stack, Contact, AskPortfolio)
+  components/home/            seções da home (Hero, RevenueChart, Projects, HowIWork, StoryFrame, Experience, Stack, Contact, AskPortfolio)
   components/case/            ArchitectureFlow, MediaGallery, CaseSection
   components/ui/              Section, StatusBadge, Text (destaca [TODO])
   data/olist-monthly.json     receita mensal real da Olist usada no gráfico do hero e na imagem OG
+  data/olist-story.json       contagens e prazos reais usados no palco "Como eu trabalho"
   components/layout/          Header, Footer, LanguageSwitcher, Seo
   pages/                      index, en/index, projetos/[slug], en/projects/[slug], 404, robots.txt
   styles/global.css           tokens de cor/fonte (@theme) e estilos base
@@ -91,26 +92,25 @@ Edite `src/i18n/pt.json` e `src/i18n/en.json`. O EN precisa ter **as mesmas chav
 
 ## Design
 Direção: **relatório de dados editorial** (redesign de dez/2026, com a skill ui-ux-pro-max).
-- Tema escuro: fundo `#0b111c`, texto `#c9d2df`, títulos `#eef2f7`, **um** destaque teal `#45d1c1` usado só
-  para dado (barra de pico, status "em andamento"), hover/foco de link e setas do diagrama.
-  Âmbar (`--color-todo`) existe só para os placeholders `[TODO]`.
+- Base escura: fundo `#0b111c`, texto `#c9d2df`, títulos `#eef2f7`. Uma seção em **papel claro**
+  (`ground="paper"` em `Section.astro`, classe `.ground-paper`) quebra o ritmo: hoje, só Projetos.
+- Cores de dado: teal `--color-accent` (lado bom, destaque, hover) e `--color-signal` quente (lado ruim, ex.:
+  pedido atrasado). Sempre via token, para funcionar no escuro e no papel. Âmbar só para `[TODO]`.
 - Tipografia: Newsreader (serifa) nos títulos e números grandes (`.display`), Inter no texto. Números com
   algarismos tabulares (`.num`). Rótulos pequenos em caixa normal (`.eyebrow`), sem mono e sem caixa alta.
-- Estrutura: hierarquia por tipografia e **linhas finas** (`border-line`), não por caixas. Seções em grade
-  assimétrica (título à esquerda, conteúdo à direita) via `components/ui/Section.astro`.
-- Evidência real no topo: o gráfico do hero usa a receita mensal calculada dos CSVs da Olist (mesma regra do
-  dashboard). Se mudar a regra, recalcule `src/data/olist-monthly.json` e rode `npm run og`.
-- Profundidade e movimento (dez/2026, a pedido do Vitor, para tirar o ar "flat"; skills `frontend-design`,
-  `find-animation-opportunities` e `improve-animations`):
-  - Movimento com propósito, ligado ao dado. Um momento orquestrado no carregamento do hero (barras do gráfico
-    crescem, números contam até o valor, pico acende com brilho teal). A linha do tempo de "Como eu trabalho"
-    se desenha ao rolar. Nada de fade-in em todas as seções.
-  - Curvas e durações vêm dos tokens `--ease-out`, `--ease-in-out` e `--dur-*` em `global.css`. Só `transform`
-    e `opacity` (exceção: `clip-path`). Hover com movimento só dentro de `@media (hover: hover) and (pointer: fine)`.
-  - `prefers-reduced-motion`: sem deslocamento, tudo aparece no estado final.
-  - Sombra (`--shadow-panel`) só em mídia real (prints do dashboard), não em blocos de texto.
-  - Ícones: SVG de traço fino em `components/ui/Icon.astro` (desenho no estilo Lucide), `aria-hidden`, sempre ao
-    lado de texto. Nunca emoji.
+  Monoespaçada só em código e amostra de dados (`.code`).
+- Estrutura: hierarquia por tipografia e **linhas finas** (`border-line`). Caixa com sombra só para mídia e
+  para os quadros do palco (`.frame`). Seções em grade assimétrica via `components/ui/Section.astro`.
+- Evidência real: gráfico do hero (`src/data/olist-monthly.json`) e palco "Como eu trabalho"
+  (`src/data/olist-story.json`), ambos calculados dos CSVs da Olist. Etapa não construída leva "Planejado".
+- Movimento (curva única `--ease-out`, só `transform` e `opacity`, `prefers-reduced-motion` respeitado):
+  entrada do hero em sequência (`.enter`), barras do gráfico, contador de números só no desktop, palco fixo em
+  "Como eu trabalho" (o momento grande da página) e revelação discreta por `data-reveal` em parte das seções
+  (`src/scripts/motion.ts`). Sem brilho colorido e sem cartão que "sobe" no hover.
+- Desempenho (não desfazer): seções abaixo da primeira tela levam `.defer` (`content-visibility: auto`). Como
+  isso erra o alvo de links `#`, o script no `<head>` do `BaseLayout` põe `.all-visible` ao usar um link de
+  âncora ou abrir a URL com `#`. Teste os links do menu no celular depois de mexer nisso. Também não ligue
+  `font-feature-settings` global (custava segundos de layout).
 - Proibido (cara de site de IA): cards com borda arredondada para tudo, pílulas/tags, fonte mono em rótulos,
   seções numeradas "01.", grade de fundo, gradientes decorativos, glassmorphism, blobs, emojis como ícone,
   fade-in em tudo, grade de 3 cards iguais.
