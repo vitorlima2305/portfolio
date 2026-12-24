@@ -61,8 +61,8 @@ results:
       highlight: true
     - value: "2"
       label: "alarmes falsos nas 12 operações de teste"
-    - value: "61"
-      label: "testes automáticos: 47 nos dados e 14 no painel"
+    - value: "68"
+      label: "testes automáticos: 48 nos dados e 20 no painel"
   findings:
     - "A coleta no Centro Sul é o que mais compensa resolver, cerca de 530 atrasos a menos por mês. A separação no Centro Sudeste causou mais atrasos em agosto, mas já passou."
     - "O primeiro teste cego mostrou uma falha: as regras não viam um prazo encurtado no meio do período (0 de 6). Corrigi e medi em operações novas."
@@ -71,6 +71,9 @@ results:
     - src: "../../../assets/projects/ultima-milha/agora.png"
       alt: "Tela Agora: título com 59 pedidos que podem estourar o prazo no dia seguinte e a esteira com os pedidos abertos em cada etapa."
       caption: "Agora. O título é a conclusão do dia."
+    - src: "../../../assets/projects/ultima-milha/mapa.png"
+      alt: "Mapa do Brasil com a parte dos pedidos em risco em cada estado. O Paraná está selecionado, com 28 de 102 pedidos em risco e a coleta como maior causa."
+      caption: "Mapa. Cada estado leva à maior causa e à decisão que a ataca."
     - src: "../../../assets/projects/ultima-milha/causas.png"
       alt: "Tela Causas: lista de problemas ordenada pelo ganho, com o detalhe da coleta no Centro Sul e a linha do tempo de um pedido."
       caption: "Causas. O que resolver de vez, e um pedido que mostra o porquê."

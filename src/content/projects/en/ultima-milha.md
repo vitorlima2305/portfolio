@@ -62,8 +62,8 @@ results:
       highlight: true
     - value: "2"
       label: "false alarms across the 12 test operations"
-    - value: "61"
-      label: "automated tests: 47 on the data and 14 on the dashboard"
+    - value: "68"
+      label: "automated tests: 48 on the data and 20 on the dashboard"
   findings:
     - "Pickup at the South fulfilment centre is the most worthwhile fix, about 530 fewer late orders a month. Picking at the Southeast centre caused more delays in August, but it is over."
     - "The first blind test exposed a gap: the rules could not see a delivery promise shortened mid-period (0 of 6). I fixed it and measured on new operations."
@@ -72,6 +72,9 @@ results:
     - src: "../../../assets/projects/ultima-milha/agora.png"
       alt: "Now screen: headline saying 59 orders may miss their due date tomorrow, and open orders by stage."
       caption: "Now. The headline is the conclusion of the day."
+    - src: "../../../assets/projects/ultima-milha/mapa.png"
+      alt: "Map of Brazil shaded by share of open orders at risk in each state. Paraná is selected, with 28 of 102 orders at risk and pickup as the main cause."
+      caption: "Map. Every state leads to its main cause and the decision that tackles it."
     - src: "../../../assets/projects/ultima-milha/causas.png"
       alt: "Causes screen: problems ranked by gain, with the detail of one pickup problem and one order's timeline."
       caption: "Causes. What to fix for good, with one order that shows why."
