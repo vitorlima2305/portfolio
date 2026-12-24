@@ -2,7 +2,7 @@
 title: Dashboard Comercial Olist
 summary: Painel em Power BI que mostra de onde vem a receita de um marketplace e o que derruba a nota do cliente, sobre ~99 mil pedidos reais.
 status: em-andamento
-order: 1
+order: 2
 stack: [Power BI, DAX, Power Query (M), PBIP · TMDL · PBIR, Git]
 
 tldr:

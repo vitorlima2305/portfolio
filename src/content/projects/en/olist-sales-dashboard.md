@@ -2,7 +2,7 @@
 title: Olist Sales Dashboard
 summary: A Power BI dashboard that shows where a marketplace's revenue comes from and what drags customer ratings down, built on ~99k real orders.
 status: em-andamento
-order: 1
+order: 2
 stack: [Power BI, DAX, Power Query (M), PBIP · TMDL · PBIR, Git]
 
 tldr:

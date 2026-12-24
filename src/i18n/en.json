@@ -91,7 +91,7 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "One public dataset, three layers: BI, data engineering and AI. Each case study leads with the outcome, then walks through the decisions.",
+    "intro": "A simulated delivery operation, end to end, and three layers on a public dataset: BI, data engineering and AI. Each case study leads with the outcome, then walks through the decisions.",
     "readCase": "Read the case study",
     "github": "GitHub",
     "demo": "Demo",
@@ -109,7 +109,7 @@
   },
   "howIWork": {
     "title": "How I work",
-    "intro": "The three projects tell a single story: from a raw CSV to an agent that answers questions about the business.",
+    "intro": "The three Olist projects tell a single story: from a raw CSV to an agent that answers questions about the business.",
     "seeProject": "See project",
     "steps": [
       {
@@ -302,7 +302,7 @@
   },
   "footer": {
     "built": "Built with Astro and Tailwind CSS.",
-    "data": "Case study data: Brazilian E-Commerce Public Dataset by Olist (public, CC BY-NC-SA 4.0).",
+    "data": "Case study data: Brazilian E-Commerce Public Dataset by Olist (public, CC BY-NC-SA 4.0). Last Mile uses simulated data.",
     "top": "Back to top"
   },
   "notFound": {

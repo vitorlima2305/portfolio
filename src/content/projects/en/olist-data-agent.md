@@ -2,7 +2,7 @@
 title: An AI agent that talks to the data
 summary: An agent that takes a plain-language question, writes the SQL, queries BigQuery and answers with the query it used. Later on, it becomes this site's chat.
 status: em-desenvolvimento
-order: 3
+order: 4
 stack: [Python, LangChain, LangGraph, BigQuery, LLM]
 eta: to be defined
 

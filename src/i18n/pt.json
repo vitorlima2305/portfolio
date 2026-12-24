@@ -91,7 +91,7 @@
   },
   "projects": {
     "title": "Projetos",
-    "intro": "Um dataset público, três camadas: BI, engenharia de dados e IA. Cada case abre com o resultado e depois mostra as decisões.",
+    "intro": "Uma operação de entregas simulada, de ponta a ponta, e três camadas sobre um dataset público: BI, engenharia de dados e IA. Cada case abre com o resultado e depois mostra as decisões.",
     "readCase": "Ler o case",
     "github": "GitHub",
     "demo": "Demo",
@@ -109,7 +109,7 @@
   },
   "howIWork": {
     "title": "Como eu trabalho",
-    "intro": "Os três projetos contam uma história só: do CSV bruto a um agente que responde perguntas sobre o negócio.",
+    "intro": "Os três projetos com a Olist contam uma história só: do CSV bruto a um agente que responde perguntas sobre o negócio.",
     "seeProject": "Ver projeto",
     "steps": [
       {
@@ -302,7 +302,7 @@
   },
   "footer": {
     "built": "Feito com Astro e Tailwind CSS.",
-    "data": "Dados dos cases: Brazilian E-Commerce Public Dataset by Olist (público, CC BY-NC-SA 4.0).",
+    "data": "Dados dos cases: Brazilian E-Commerce Public Dataset by Olist (público, CC BY-NC-SA 4.0). O Última Milha usa dados simulados.",
     "top": "Voltar ao topo"
   },
   "notFound": {

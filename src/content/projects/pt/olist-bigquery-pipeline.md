@@ -2,7 +2,7 @@
 title: Pipeline Olist → BigQuery
 summary: Pipeline em Python que leva os CSVs da Olist até o BigQuery, com tratamento, carga e orquestração. Vai ser a fonte única do dashboard e do agente.
 status: em-desenvolvimento
-order: 2
+order: 3
 stack: [Python, SQL, BigQuery, GCP]
 eta: a definir
 

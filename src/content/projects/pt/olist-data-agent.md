@@ -2,7 +2,7 @@
 title: Agente de IA que conversa com os dados
 summary: Agente que recebe uma pergunta em português, escreve o SQL, consulta o BigQuery e responde mostrando a consulta usada. No futuro, vira o chat deste site.
 status: em-desenvolvimento
-order: 3
+order: 4
 stack: [Python, LangChain, LangGraph, BigQuery, LLM]
 eta: a definir
 
