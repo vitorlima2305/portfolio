@@ -88,11 +88,10 @@ learnings:
   - "Measuring only on the problems I already knew hid a gap. Random new problems exposed it."
   - "A verified number is not a correct conclusion, so the evidence has to be one tap away."
 nextSteps:
-  - "Publish the code on GitHub."
   - "Run the commentary through the API and measure its quality on the random operations."
 links:
   demo: "https://vitorlima-dados.vercel.app/ultima-milha/"
-  github: ""
+  github: "https://github.com/vitorlima2305/ultima-milha"
 ---
 
 The project asks a single question: **where should we act today so fewer orders run late?**

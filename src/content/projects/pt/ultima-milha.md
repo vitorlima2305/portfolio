@@ -87,11 +87,10 @@ learnings:
   - "Medir só nos problemas que eu conhecia escondia uma falha. Sortear problemas novos a mostrou."
   - "Número conferido não é conclusão certa, então a evidência precisa ficar a um toque."
 nextSteps:
-  - "Publicar o código no GitHub."
   - "Rodar a análise com a API e medir a qualidade dela nas operações sorteadas."
 links:
   demo: "https://vitorlima-dados.vercel.app/ultima-milha/"
-  github: ""
+  github: "https://github.com/vitorlima2305/ultima-milha"
 ---
 
 A pergunta do projeto é uma só: **onde agir hoje para menos pedidos atrasarem?**
